@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#0d2a5e"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="IDUNI"/>
+<title>IDUNI — Sistema Integral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--az:#0d2a5e;--azm:#1a4fa8;--azc:#3a7bd5;--azp:#c8dff5;--azg:#eaf3fd;--do:#c9a84c;--doc:#f0d080;--gr:#6b7a99;--rd:#c0392b;--vd:#1e8449;--sh:0 4px 20px rgba(13,42,94,.13);--shf:0 8px 32px rgba(13,42,94,.22);--r:14px;--rs:9px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Nunito',sans-serif;background:var(--azg);color:var(--az);min-height:100dvh;overflow-x:hidden}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--azp)}
+::-webkit-scrollbar-thumb{background:var(--azm);border-radius:4px}
+.cinzel{font-family:'Cinzel',serif}
+/* HEADER */
+#hdr{background:linear-gradient(135deg,var(--az) 0%,var(--azm) 65%,var(--azc) 100%);position:sticky;top:0;z-index:200;box-shadow:var(--shf)}
+.htop{display:flex;align-items:center;gap:12px;padding:10px 14px 6px;max-width:960px;margin:0 auto;width:100%}
+.hlogo{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.13);border:2px solid var(--do);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.hlogo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hlogo-txt{font-size:22px}
+.htitle .hn{font-family:'Cinzel',serif;color:#fff;font-size:16px;font-weight:700;letter-spacing:.5px}
+.htitle .hs{font-size:10px;color:var(--azp);letter-spacing:.3px}
+.hev{margin-left:auto;background:rgba(255,255,255,.14);border-radius:9px;padding:5px 11px;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;flex-shrink:0;max-width:170px}
+.tbbar{display:flex;gap:2px;overflow-x:auto;padding:0 8px;scrollbar-width:none;max-width:960px;margin:0 auto;width:100%}
+.tbbar::-webkit-scrollbar{display:none}
+.tb{flex-shrink:0;padding:8px 13px;border:none;background:transparent;cursor:pointer;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:rgba(255,255,255,.65);border-radius:9px 9px 0 0;transition:all .17s;white-space:nowrap;display:flex;align-items:center;gap:4px;-webkit-tap-highlight-color:transparent}
+.tb.act{background:#fff;color:var(--azm)}
+.tb:not(.act):hover{background:rgba(255,255,255,.15);color:#fff}
+/* MAIN */
+#main{flex:1;padding:16px 12px 80px;max-width:960px;margin:0 auto;width:100%}
+/* CARDS */
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px;border:1px solid var(--azp)}
+.card+.card{margin-top:12px}
+.ctitle{font-family:'Cinzel',serif;font-size:14px;color:var(--azm);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 16px;border:none;border-radius:var(--rs);cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;transition:all .15s;outline:none;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn:active{transform:scale(.95)}
+.bp{background:var(--azm);color:#fff;box-shadow:0 2px 8px rgba(26,79,168,.3)}
+.bp:hover{background:var(--az)}
+.bs{background:var(--vd);color:#fff}
+.bd{background:var(--rd);color:#fff}
+.bg{background:transparent;border:2px solid var(--azm);color:var(--azm)}
+.bg:hover{background:var(--azg)}
+.bo{background:#d35400;color:#fff}
+.bgo{background:linear-gradient(135deg,var(--do),var(--doc));color:var(--az)}
+.bsm{padding:5px 11px;font-size:11.5px;border-radius:7px}
+.blg{padding:13px 24px;font-size:15px;border-radius:12px}
+.bbl{width:100%}
+/* FORM */
+.lbl{display:block;font-size:11.5px;font-weight:800;color:var(--az);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.inp,.sel,.txa{width:100%;padding:10px 13px;border:2px solid var(--azp);border-radius:var(--rs);font-family:'Nunito',sans-serif;font-size:14px;color:var(--az);background:#fff;outline:none;transition:border .17s}
+.inp:focus,.sel:focus,.txa:focus{border-color:var(--azc)}
+.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%231a4fa8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fr{display:grid;gap:10px;margin-bottom:10px}
+.fr2{grid-template-columns:1fr 1fr}
+.fr3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:480px){.fr2,.fr3{grid-template-columns:1fr}}
+/* BADGES */
+.bdg{display:inline-block;padding:2px 8px;border-radius:18px;font-size:10.5px;font-weight:800;letter-spacing:.2px}
+.bb{background:var(--azp);color:var(--azm)}
+.bgn{background:#d5f5e3;color:#1a5e34}
+.br{background:#fce4e4;color:var(--rd)}
+.bgo2{background:#fef6dc;color:#7d5a0c}
+.bli{background:#f0e6f8;color:#6c3483}
+.bgr{background:#eaeef5;color:var(--gr)}
+/* CHIPS */
+.chip{display:inline-flex;align-items:center;gap:3px;padding:5px 11px;border-radius:18px;border:2px solid var(--azp);background:#fff;font-size:12px;font-weight:700;color:var(--gr);cursor:pointer;transition:all .14s;white-space:nowrap}
+.chip:hover,.chip.sel{background:var(--azm);color:#fff;border-color:var(--azm)}
+/* QTY */
+.qw{display:flex;align-items:center;gap:7px}
+.qb{width:33px;height:33px;border-radius:8px;border:2px solid var(--azp);background:#fff;color:var(--azm);font-size:19px;cursor:pointer;font-weight:900;display:flex;align-items:center;justify-content:center;transition:all .14s;flex-shrink:0}
+.qb:hover{background:var(--azm);color:#fff;border-color:var(--azm)}
+.qb:active{transform:scale(.88)}
+.qn{font-weight:900;font-size:17px;min-width:26px;text-align:center}
+/* TABLE */
+.tw{overflow-x:auto;border-radius:var(--rs)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--azg);color:var(--azm);padding:9px 11px;text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid var(--azg);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--azg)}
+/* DIVIDER */
+.dv{height:1px;background:var(--azp);margin:12px 0}
+/* ALERTS */
+.al{padding:11px 14px;border-radius:var(--rs);font-size:12.5px;font-weight:600;line-height:1.4}
+.ai{background:var(--azp);color:var(--azm)}
+.ag{background:#d5f5e3;color:#1a5e34}
+.aw{background:#fef3cd;color:#7d5a0c}
+.ar{background:#fce4e4;color:var(--rd)}
+/* MODAL */
+.movl{position:fixed;inset:0;background:rgba(5,15,40,.6);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:500;padding:0;animation:fadeIn .2s}
+@media(min-width:580px){.movl{align-items:center;padding:16px}}
+.modal{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:540px;max-height:92dvh;overflow-y:auto;animation:slideUp .25s cubic-bezier(.34,1.4,.64,1)}
+@media(min-width:580px){.modal{border-radius:20px}}
+.mhdr{padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid var(--azg);padding-bottom:12px}
+.mhdr h3{font-family:'Cinzel',serif;color:var(--azm);font-size:14px}
+.mbdy{padding:16px 18px}
+.mftr{padding:0 18px 18px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+/* TOAST */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(110px);background:var(--az);color:#fff;padding:11px 20px;border-radius:28px;font-weight:700;font-size:13px;box-shadow:var(--shf);z-index:9999;transition:transform .3s cubic-bezier(.34,1.4,.64,1);white-space:nowrap;max-width:92vw;display:flex;align-items:center;gap:7px}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.success{background:var(--vd)}
+#toast.error{background:var(--rd)}
+#toast.warning{background:#d35400}
+/* SETUP */
+#setup{min-height:100dvh;background:linear-gradient(160deg,var(--az) 0%,var(--azm) 50%,#1a3a80 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+.scard{background:rgba(255,255,255,.97);border-radius:22px;padding:28px 22px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.slogo{text-align:center;margin-bottom:22px}
+.slogo .star{font-size:52px;display:block;margin-bottom:6px}
+.slogo .sn{font-family:'Cinzel',serif;font-size:24px;color:var(--az);font-weight:700}
+.slogo .ss{font-size:10.5px;color:var(--gr);letter-spacing:.4px;margin-top:3px}
+/* DASHBOARD */
+.dhero{background:linear-gradient(135deg,var(--az),var(--azm));border-radius:var(--r);padding:20px 18px;color:#fff;margin-bottom:12px;box-shadow:var(--shf)}
+.dhero .dn{font-family:'Cinzel',serif;font-size:17px;font-weight:700}
+.dhero .dl{font-size:11.5px;color:var(--azp);margin-top:2px}
+.devb{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.15);border-radius:9px;padding:6px 12px;margin-top:10px;font-size:12px;font-weight:700}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+.mcard{border-radius:var(--r);padding:20px 14px;text-align:center;cursor:pointer;border:3px solid transparent;transition:all .19s;box-shadow:var(--sh)}
+.mcard:hover{transform:translateY(-3px);box-shadow:var(--shf)}
+.mcard:active{transform:scale(.96)}
+.mcard.mn{background:linear-gradient(135deg,#e8f3fd,#fff);border-color:var(--azp)}
+.mcard.mf{background:linear-gradient(135deg,#fef6dc,#fff);border-color:#f0d080}
+.mcard .mi{font-size:42px;margin-bottom:7px}
+.mcard .mm{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--az)}
+.mcard .md{font-size:11px;color:var(--gr);margin-top:3px}
+/* STATS */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
+.sc{background:#fff;border-radius:11px;padding:13px 14px;border-left:4px solid var(--azm);box-shadow:var(--sh)}
+.sc .si{font-size:20px;margin-bottom:3px}
+.sc .sl{font-size:10.5px;font-weight:800;color:var(--gr);text-transform:uppercase;letter-spacing:.3px}
+.sc .sv{font-size:19px;font-weight:900;color:var(--azm);margin-top:2px}
+/* PRODUCTS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:9px;margin-top:10px}
+.pc{background:linear-gradient(135deg,var(--azg),#fff);border:2px solid var(--azp);border-radius:11px;padding:12px 9px;cursor:pointer;text-align:center;transition:all .16s;position:relative;-webkit-tap-highlight-color:transparent}
+.pc:hover{border-color:var(--azm);transform:translateY(-2px);box-shadow:var(--sh)}
+.pc:active{transform:scale(.94);background:var(--azp)}
+.pc .pi{font-size:28px;margin-bottom:5px}
+.pc .pn{font-weight:800;font-size:12px;color:var(--az);line-height:1.3}
+.pc .ps{font-size:10.5px;color:var(--gr);margin:2px 0}
+.pc .pp{font-weight:900;color:var(--azm);font-size:13.5px}
+/* CART */
+.ci{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--azg)}
+.ci:last-child{border-bottom:none}
+.cin{flex:1;font-size:12px}
+.cin .cn{font-weight:700}
+.cin .cs{font-size:11px;color:var(--gr)}
+.ctot{display:flex;justify-content:space-between;align-items:center;padding:10px 0 0;font-weight:900;font-size:16px}
+.ctot .tv{color:var(--azm)}
+/* MODALIDAD */
+.mrow{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.mc{padding:7px 13px;border-radius:9px;border:2px solid var(--azp);background:#fff;font-size:12px;font-weight:800;cursor:pointer;transition:all .14s;color:var(--gr);display:flex;align-items:center;gap:4px}
+.mc:hover{border-color:var(--azm);color:var(--azm)}
+.mc.si2{background:#d5f5e3;border-color:var(--vd);color:var(--vd)}
+.mc.sa{background:#fef6dc;border-color:var(--do);color:#7d5a0c}
+.mc.sc2{background:var(--azp);border-color:var(--azm);color:var(--azm)}
+/* PAGO */
+.prow{display:flex;gap:7px;margin:8px 0}
+.pch{flex:1;padding:10px;border-radius:9px;border:2px solid var(--azp);background:#fff;font-size:12.5px;font-weight:800;cursor:pointer;transition:all .14s;color:var(--gr);text-align:center}
+.pch.se{background:#d5f5e3;border-color:var(--vd);color:var(--vd)}
+.pch.st{background:var(--azp);border-color:var(--azm);color:var(--azm)}
+/* HERMANO CARD */
+.hc{display:flex;align-items:center;gap:10px;padding:11px;border-radius:11px;border:2px solid var(--azp);background:#fff;cursor:pointer;transition:all .16s;margin-bottom:7px}
+.hc:hover,.hc.sel{border-color:var(--azm);background:var(--azg)}
+.hav{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--azm),var(--azc));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px;flex-shrink:0}
+.hi2 .hn2{font-weight:800;font-size:13.5px}
+.hi2 .hs2{font-size:11px;color:var(--gr)}
+.hsal{margin-left:auto;text-align:right;font-size:11.5px;flex-shrink:0}
+.hsal.deu{color:var(--rd);font-weight:800}
+.hsal.fav{color:var(--vd);font-weight:800}
+.hsal.cer{color:var(--gr)}
+/* SALDO BOX */
+.sbox{border-radius:11px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;margin:9px 0}
+.sbox.deu{background:#fce4e4;border:2px solid #f5b7b1}
+.sbox.fav{background:#d5f5e3;border:2px solid #a9dfbf}
+.sbox.neu{background:var(--azg);border:2px solid var(--azp)}
+.sval{font-weight:900;font-size:21px}
+.slbl{font-size:11.5px;font-weight:700;opacity:.7}
+/* OLLA */
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.oi{background:linear-gradient(135deg,var(--azg),#fff);border:2px solid var(--azp);border-radius:13px;padding:14px 10px;text-align:center}
+.oi .oico{font-size:34px;margin-bottom:5px}
+.oi .onm{font-weight:800;font-size:12.5px;margin-bottom:3px}
+.oi .opr{font-weight:900;color:var(--azm);font-size:15px;margin-bottom:9px}
+/* PHOTO */
+.phu{border:2px dashed var(--azp);border-radius:11px;padding:14px;text-align:center;cursor:pointer;transition:all .17s;background:var(--azg);margin-top:7px}
+.phu:hover{border-color:var(--azm)}
+/* DIAS FIESTA */
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.db{padding:11px 5px;border-radius:9px;text-align:center;border:2px solid var(--azp);background:#fff;cursor:pointer;font-weight:800;font-size:12.5px;transition:all .16s}
+.db:hover,.db.sel{background:var(--azm);color:#fff;border-color:var(--azm)}
+.db .dn2{font-size:19px;font-weight:900;display:block}
+.db .dl2{font-size:10px;opacity:.7}
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(38px);opacity:0}to{transform:none;opacity:1}}
+.fi{animation:fadeIn .3s}
+.su{animation:slideUp .28s cubic-bezier(.34,1.2,.64,1)}
+/* ICON PICKER */
+.ipick{display:flex;gap:6px;flex-wrap:wrap}
+.ipick span{font-size:26px;cursor:pointer;padding:4px 6px;border-radius:8px;border:2px solid transparent;transition:all .14s}
+.ipick span:hover{border-color:var(--azp)}
+.ipick span.selico{border-color:var(--azm);background:var(--azg)}
+@media print{#hdr,.np{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════
+   BASE DE DATOS (localStorage)
+══════════════════════════════════════════ */
+const DB = {
+  _g(k,d){try{const v=localStorage.getItem('iduni_'+k);return v?JSON.parse(v):d}catch{return d}},
+  _s(k,v){try{localStorage.setItem('iduni_'+k,JSON.stringify(v))}catch(e){console.warn(e)}},
+  getCfg(){return this._g('cfg',null)},
+  setCfg(c){this._s('cfg',c)},
+  getEv(){return this._g('ev',null)},
+  setEv(e){this._s('ev',e)},
+  getProds(){return this._g('prods',INIT.prods)},
+  setProds(p){this._s('prods',p)},
+  getHerm(){return this._g('herm',INIT.herm)},
+  setHerm(h){this._s('herm',h)},
+  getIgl(){return this._g('igl',INIT.igl)},
+  setIgl(i){this._s('igl',i)},
+  getTxs(){return this._g('txs',[])},
+  addTx(t){const a=this.getTxs();a.push(t);this._s('txs',a);return t},
+  updTx(id,ch){const a=this.getTxs().map(t=>t.id===id?{...t,...ch}:t);this._s('txs',a)},
+  getAbonos(){return this._g('abonos',[])},
+  addAbono(a){const all=this.getAbonos();all.push(a);this._s('abonos',all);return a},
+  getPOlla(){return this._g('polla',INIT.polla)},
+  setPOlla(p){this._s('polla',p)},
+  getPPan(){return this._g('ppan',INIT.ppan)},
+  setPPan(p){this._s('ppan',p)},
+  getSaldoAbono(hId){
+    const ab=this.getAbonos().filter(a=>a.hermanoId===hId).reduce((s,a)=>s+a.monto,0);
+    const cons=this.getTxs().filter(t=>t.hermanoId===hId&&t.modalidad==='abono').reduce((s,t)=>s+t.total,0);
+    return ab-cons;
+  },
+  getDeuda(hId){
+    return this.getTxs().filter(t=>t.hermanoId===hId&&!t.pagado&&t.modalidad==='credito').reduce((s,t)=>s+t.total,0);
+  },
+  exportar(){return JSON.stringify({cfg:this.getCfg(),prods:this.getProds(),herm:this.getHerm(),igl:this.getIgl(),txs:this.getTxs(),abonos:this.getAbonos(),polla:this.getPOlla(),ppan:this.getPPan(),fecha:new Date().toISOString()},null,2)}
+};
+
+/* ══════════════════════════════════════════
+   DATOS INICIALES
+══════════════════════════════════════════ */
+const INIT = {
+  prods:[
+    {id:1,nombre:'Biblia Reina Valera',marca:'Soc. Bíblica',tamano:'Mediana',cat:'Libros',precio:85000,stock:20,ico:'📖'},
+    {id:2,nombre:'Biblia de Estudio',marca:'Soc. Bíblica',tamano:'Grande',cat:'Libros',precio:120000,stock:10,ico:'📖'},
+    {id:3,nombre:'Cuaderno de Notas',marca:'Norma',tamano:'A5',cat:'Papelería',precio:8000,stock:50,ico:'📓'},
+    {id:4,nombre:'Lapicero Azul',marca:'Bic',tamano:'Estándar',cat:'Papelería',precio:1500,stock:100,ico:'✏️'},
+    {id:5,nombre:'CD Cánticos IDUNI',marca:'IDUNI',tamano:'Estándar',cat:'Música',precio:15000,stock:30,ico:'💿'},
+    {id:6,nombre:'Camiseta IDUNI',marca:'IDUNI',tamano:'M',cat:'Ropa',precio:40000,stock:15,ico:'👕'},
+    {id:7,nombre:'Agua 500ml',marca:'Cristal',tamano:'500ml',cat:'Alimentos',precio:2500,stock:60,ico:'💧'},
+    {id:8,nombre:'Jugo en Caja',marca:'Hit',tamano:'200ml',cat:'Alimentos',precio:2000,stock:48,ico:'🧃'},
+  ],
+  herm:[
+    {id:1,nombre:'Juan Carlos Pérez',doc:'12345678',tel:'3001234567',correo:'juan@correo.com',iglesia:'Bogotá Central',tipo:'hermano'},
+    {id:2,nombre:'María Esperanza López',doc:'87654321',tel:'3109876543',correo:'maria@correo.com',iglesia:'Medellín Norte',tipo:'hermana'},
+    {id:3,nombre:'Pedro Antonio Gómez',doc:'11223344',tel:'3155551234',correo:'pedro@correo.com',iglesia:'Cali Sur',tipo:'hermano'},
+  ],
+  igl:['Bogotá Central','Medellín Norte','Cali Sur','Barranquilla','Bucaramanga','Pereira','Manizales','Pasto','Ibagué','Cúcuta','Villavicencio','Acacías Meta','Florencia Caquetá'],
+  polla:{da:8000,dn:5000,aa:12000,an:8000},
+  ppan:[
+    {id:1,nombre:'Pan Blanco',precio:1000,ico:'🍞'},
+    {id:2,nombre:'Arepa',precio:1500,ico:'🫓'},
+    {id:3,nombre:'Pandebono',precio:2000,ico:'🥐'},
+    {id:4,nombre:'Empanada',precio:2500,ico:'🥟'},
+    {id:5,nombre:'Café',precio:2000,ico:'☕'},
+    {id:6,nombre:'Avena',precio:2500,ico:'🥛'},
+    {id:7,nombre:'Aromática',precio:1500,ico:'🍵'},
+    {id:8,nombre:'Jugo Natural',precio:3000,ico:'🥤'},
+  ]
+};
+
+const EVDEF=[
+  {tipo:'sabado',label:'Sábado',icon:'✡️',color:'#1a4fa8',dias:1},
+  {tipo:'nueva_luna',label:'Nueva Luna',icon:'🌙',color:'#6c3483',dias:1},
+  {tipo:'pascua',label:'Fiesta de la Pascua',icon:'🌾',color:'#c9842a',dias:8,mes:'Abril'},
+  {tipo:'pentecostes',label:'Fiesta de Pentecostés',icon:'🕊️',color:'#1e8449',dias:8,mes:'Junio'},
+  {tipo:'cabanas',label:'Fiesta de las Cabañas',icon:'🏕️',color:'#8b3a3a',dias:8,mes:'Octubre'},
+];
+const CATS=['Libros','Papelería','Música','Ropa','Alimentos','Higiene','Otros'];
+const TIPOS=[{v:'hermano',l:'Hermano',i:'👨'},{v:'hermana',l:'Hermana',i:'👩'},{v:'invitado',l:'Invitado/a',i:'👋'},{v:'nino',l:'Niño/a',i:'👦'},{v:'general',l:'General',i:'👤'}];
+const ICOS=['📖','📓','✏️','💿','👕','💧','🧃','🍞','🫓','🥐','🥟','☕','🥛','🍵','🥤','🧴','📿','🎵','🪴','🧸','📦','🎒','👒','🧣','🧦','📱','💊','🕯️','🧨','🎁','🌿','🍫','🥜','🧆','🫙','📜','🔑','💍','🪬','🛍️'];
+
+/* ══════════════════════════════════════════
+   UTILIDADES
+══════════════════════════════════════════ */
+const fmt=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n||0);
+const fmtD=(d,o)=>d?new Date(d).toLocaleDateString('es-CO',o||{day:'2-digit',month:'short',year:'numeric'}):'—';
+const fmtDT=d=>d?new Date(d).toLocaleString('es-CO',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+const hoy=()=>new Date().toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const isoHoy=()=>new Date().toISOString().split('T')[0];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const inic=n=>n?n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase():'?';
+const ge=id=>document.getElementById(id);
+const ren=(sel,html)=>{const e=typeof sel==='string'?document.querySelector(sel):sel;if(e)e.innerHTML=html};
+function fileToB64(f){return new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(f)})}
+function dlTexto(n,c){const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(c);a.download=n;a.click()}
+function abrirWA(tel,msg){window.open(`https://wa.me/57${(tel||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`,'_blank')}
+function imprimir(html,titulo){
+  const w=window.open('','_blank');
+  const cfg=DB.getCfg()||{};
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${titulo}</title>
+  <style>body{font-family:Arial,sans-serif;padding:20px;color:#111}h1{color:#0d2a5e;margin-bottom:2px}h2{color:#1a4fa8}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  th{background:#eaf3fd;color:#1a4fa8;padding:8px;text-align:left;border:1px solid #c8dff5}
+  td{padding:7px 8px;border:1px solid #e0e8f4}.tot{font-weight:bold}.foot{margin-top:18px;font-size:11px;color:#888}
+  </style></head><body>${html}<div class="foot">Generado por IDUNI Sistema — ${new Date().toLocaleString('es-CO')}</div></body></html>`);
+  w.document.close();setTimeout(()=>w.print(),400);
+}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function dec(s){try{return JSON.parse(decodeURIComponent(escape(atob(s))))}catch{return null}}
+
+// Toast
+function toast(msg,type='success',dur=3200){
+  const e=ge('toast');if(!e)return;
+  e.textContent='';
+  const ico=document.createElement('span');ico.textContent=type==='success'?'✅':type==='error'?'❌':type==='warning'?'⚠️':'ℹ️';
+  const tx=document.createElement('span');tx.textContent=msg;
+  e.appendChild(ico);e.appendChild(tx);
+  e.className=`show ${type}`;
+  clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),dur);
+}
+
+// Modal
+let _mstack=[];
+function openModal(html,opts={}){
+  const ov=document.createElement('div');ov.className='movl';
+  ov.innerHTML=`<div class="modal su">${html}</div>`;
+  if(opts.closeOnOverlay!==false)ov.addEventListener('click',e=>{if(e.target===ov)closeModal()});
+  document.body.appendChild(ov);_mstack.push(ov);return ov;
+}
+function closeModal(){const e=_mstack.pop();if(e)e.remove()}
+function closeAllModals(){_mstack.forEach(e=>e.remove());_mstack=[]}
+function confirmar(msg){
+  return new Promise(res=>{
+    openModal(`<div class="mhdr"><h3>⚠️ Confirmar</h3><button class="btn bg bsm" onclick="closeModal();window.__cr(false)">✕</button></div>
+    <div class="mbdy"><p style="font-size:14px;line-height:1.6;">${msg}</p></div>
+    <div class="mftr"><button class="btn bg" onclick="closeModal();window.__cr(false)">Cancelar</button>
+    <button class="btn bd" onclick="closeModal();window.__cr(true)">Confirmar</button></div>`);
+    window.__cr=res;
+  });
+}
+
+/* ══════════════════════════════════════════
+   ESTADO GLOBAL DE VENTA
+══════════════════════════════════════════ */
+const S={
+  hermano: null,   // hermano seleccionado
+  carrito: [],     // items en carrito
+  modalidad: 'inmediato',
+  medioPago: 'efectivo',
+  refPago: '',
+  fotoPago: null,
+  ollaQtys: {da:0,dn:0,aa:0,an:0},
+  modo: 'tienda',  // tienda|olla|pan|restaurante
+};
+
+/* ══════════════════════════════════════════
+   COMPONENTE: SELECTOR DE HERMANO
+══════════════════════════════════════════ */
+function compSelectorHermano(prefijo){
+  return `
+  <div id="${prefijo}_sel_wrap">
+    <label class="lbl">Hermano / Hermana</label>
+    <input class="inp" id="${prefijo}_buscar" placeholder="🔍 Buscar nombre, documento o iglesia..." oninput="filtrarHerm('${prefijo}',this.value)" autocomplete="off"/>
+    <div id="${prefijo}_lista" style="max-height:200px;overflow-y:auto;margin-top:6px;">
+      ${DB.getHerm().map(h=>rowHerm(h,prefijo)).join('')}
+    </div>
+    <div id="${prefijo}_elegido" style="display:none;"></div>
+  </div>`;
+}
+function rowHerm(h,pref){
+  const sa=DB.getSaldoAbono(h.id),dc=DB.getDeuda(h.id);
+  let sal='';
+  if(dc>0)sal=`<div class="hsal deu">Debe ${fmt(dc)}</div>`;
+  else if(sa>0)sal=`<div class="hsal fav">Abono ${fmt(sa)}</div>`;
+  else sal=`<div class="hsal cer">Al día ✓</div>`;
+  const tl=h.tipo==='hermana'?'Hermana':h.tipo==='invitado'?'Invitado/a':h.tipo==='nino'?'Niño/a':'Hermano';
+  return `<div class="hc" onclick="elegirHerm(${h.id},'${pref}')">
+    <div class="hav">${inic(h.nombre)}</div>
+    <div class="hi2"><div class="hn2">${h.nombre}</div><div class="hs2">${tl} · ${h.iglesia}</div></div>
+    ${sal}
+  </div>`;
+}
+window.filtrarHerm=function(pref,q){
+  const lista=ge(pref+'_lista');if(!lista)return;
+  const f=q.toLowerCase();
+  const res=DB.getHerm().filter(h=>!f||h.nombre.toLowerCase().includes(f)||(h.doc||'').includes(f)||(h.iglesia||'').toLowerCase().includes(f));
+  lista.innerHTML=res.map(h=>rowHerm(h,pref)).join('')||'<p style="color:var(--gr);text-align:center;padding:12px;font-size:13px;">Sin resultados</p>';
+};
+window.elegirHerm=function(hId,pref){
+  const h=DB.getHerm().find(x=>x.id===hId);if(!h)return;
+  S.hermano=h;
+  const lista=ge(pref+'_lista'),buscar=ge(pref+'_buscar'),elegido=ge(pref+'_elegido');
+  if(lista)lista.style.display='none';
+  if(buscar)buscar.style.display='none';
+  if(elegido){
+    elegido.style.display='block';
+    const tl=h.tipo==='hermana'?'👩 Hermana':h.tipo==='invitado'?'👋 Invitado/a':h.tipo==='nino'?'👦 Niño/a':'👨 Hermano';
+    const sa=DB.getSaldoAbono(h.id);
+    const dc=DB.getDeuda(h.id);
+    // Caja de saldo visible
+    let saldoBox='';
+    if(sa>0){
+      saldoBox=`<div style="background:#d5f5e3;border:2px solid #a9dfbf;border-radius:10px;padding:10px 13px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:11px;font-weight:800;color:#1a5e34;text-transform:uppercase;">🏦 Saldo de abono disponible</div>
+        <div style="font-size:20px;font-weight:900;color:#1e8449;">${fmt(sa)}</div></div>
+        <button class="btn bs bsm" onclick="abrirModalAbono(${h.id})">+ Abonar más</button>
+      </div>`;
+    } else if(dc>0){
+      saldoBox=`<div style="background:#fce4e4;border:2px solid #f5b7b1;border-radius:10px;padding:10px 13px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:11px;font-weight:800;color:#922b21;text-transform:uppercase;">⏳ Deuda pendiente</div>
+        <div style="font-size:20px;font-weight:900;color:var(--rd);">${fmt(dc)}</div></div>
+        <button class="btn bgo bsm" onclick="abrirModalAbono(${h.id})">🏦 Registrar abono</button>
+      </div>`;
+    } else {
+      saldoBox=`<div style="background:var(--azg);border:2px solid var(--azp);border-radius:10px;padding:10px 13px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:12px;font-weight:700;color:var(--gr);">✅ Al día — Sin deuda ni abono</div>
+        <button class="btn bg bsm" onclick="abrirModalAbono(${h.id})">🏦 Registrar abono</button>
+      </div>`;
+    }
+    elegido.innerHTML=`<div class="hc sel" style="cursor:default;">
+      <div class="hav">${inic(h.nombre)}</div>
+      <div class="hi2"><div class="hn2">${h.nombre}</div><div class="hs2">${tl} · ${h.iglesia}</div></div>
+      <button class="btn bg bsm" style="margin-left:auto;" onclick="limpiarHerm('${pref}')">✕ Cambiar</button>
+    </div>${saldoBox}`;
+  }
+  actualizarInfoAbono();
+};
+window.limpiarHerm=function(pref){
+  S.hermano=null;
+  const lista=ge(pref+'_lista'),buscar=ge(pref+'_buscar'),elegido=ge(pref+'_elegido');
+  if(lista){lista.style.display='';lista.innerHTML=DB.getHerm().map(h=>rowHerm(h,pref)).join('')}
+  if(buscar){buscar.style.display='';buscar.value=''}
+  if(elegido)elegido.style.display='none';
+};
+function actualizarInfoAbono(){
+  const info=ge('mod_abono_info');if(!info)return;
+  if(S.modalidad==='abono'&&S.hermano){
+    const sa=DB.getSaldoAbono(S.hermano.id);
+    info.innerHTML=`<div class="al ${sa>0?'ag':'aw'}" style="font-size:12px;">🏦 Saldo disponible: <strong>${fmt(sa)}</strong>${sa<=0?' — Sin saldo. Primero registre un abono.':''}</div>`;
+  } else info.innerHTML='';
+}
+
+/* ══════════════════════════════════════════
+   COMPONENTE: MODALIDAD + PAGO
+══════════════════════════════════════════ */
+function compModalidad(){
+  return `<div>
+    <label class="lbl">Modalidad de venta</label>
+    <div class="mrow" id="mod_row">
+      <div class="mc${S.modalidad==='inmediato'?' si2':''}" onclick="setMod('inmediato')">💵 Pago inmediato</div>
+      <div class="mc${S.modalidad==='abono'?' sa':''}" onclick="setMod('abono')">🏦 Con abono</div>
+      <div class="mc${S.modalidad==='credito'?' sc2':''}" onclick="setMod('credito')">📋 Crédito</div>
+    </div>
+    <div id="mod_abono_info"></div>
+    <div id="mod_credito_info">${S.modalidad==='credito'?'<div class="al ai" style="font-size:12px;">📋 Se registrará como deuda. El hermano/a paga al final del día o la fiesta.</div>':''}</div>
+  </div>`;
+}
+window.setMod=function(v){
+  S.modalidad=v;
+  const row=ge('mod_row');if(!row)return;
+  row.querySelectorAll('.mc').forEach(c=>{
+    c.className='mc';
+    if(c.textContent.includes('inmediato')&&v==='inmediato')c.className+=' si2';
+    if(c.textContent.includes('abono')&&v==='abono')c.className+=' sa';
+    if(c.textContent.includes('Crédito')&&v==='credito')c.className+=' sc2';
+  });
+  actualizarInfoAbono();
+  const ci=ge('mod_credito_info');
+  if(ci)ci.innerHTML=v==='credito'?'<div class="al ai" style="font-size:12px;">📋 Se registrará como deuda. El hermano/a paga al final del día o la fiesta.</div>':'';
+};
+function compMedioPago(){
+  return `<div>
+    <label class="lbl">Medio de pago</label>
+    <div class="prow" id="pago_row">
+      <div class="pch${S.medioPago==='efectivo'?' se':''}" onclick="setPago('efectivo')">💵 Efectivo</div>
+      <div class="pch${S.medioPago==='transferencia'?' st':''}" onclick="setPago('transferencia')">📲 Transferencia</div>
+    </div>
+    <div id="pago_extra">${S.medioPago==='transferencia'?compExtraPago():''}</div>
+  </div>`;
+}
+function compExtraPago(){
+  return `<div>
+    <label class="lbl" style="margin-top:8px;">N° de referencia</label>
+    <input class="inp" id="ref_pago" placeholder="Número de referencia de la transferencia" value="${S.refPago||''}"/>
+    <div class="phu" onclick="ge('foto_input').click()">
+      <div id="foto_prev">${S.fotoPago?`<img src="${S.fotoPago}" style="max-width:100%;max-height:160px;border-radius:8px;"/>
+        <div style="font-size:11px;color:var(--vd);font-weight:700;margin-top:4px;">✅ Foto adjuntada</div>`:
+        `<span style="font-size:26px;">📷</span>
+        <div style="font-size:12.5px;font-weight:700;color:var(--azm);margin-top:4px;">Toca para adjuntar pantallazo del pago</div>
+        <div style="font-size:11px;color:var(--gr);">Recomendado como respaldo</div>`}
+      </div>
+    </div>
+    <input type="file" id="foto_input" accept="image/*" capture="environment" style="display:none" onchange="cargarFoto(this)"/>
+  </div>`;
+}
+window.setPago=function(v){
+  S.medioPago=v;
+  const row=ge('pago_row');if(!row)return;
+  row.querySelectorAll('.pch').forEach(c=>{c.className='pch';if(c.textContent.includes('Efectivo')&&v==='efectivo')c.className+=' se';if(c.textContent.includes('Transferencia')&&v==='transferencia')c.className+=' st';});
+  const ex=ge('pago_extra');if(ex)ex.innerHTML=v==='transferencia'?compExtraPago():'';
+};
+window.cargarFoto=async function(input){
+  if(!input.files?.[0])return;
+  S.fotoPago=await fileToB64(input.files[0]);
+  const prev=ge('foto_prev');
+  if(prev)prev.innerHTML=`<img src="${S.fotoPago}" style="max-width:100%;max-height:160px;border-radius:8px;"/><div style="font-size:11px;color:var(--vd);font-weight:700;margin-top:4px;">✅ Foto adjuntada</div>`;
+};
+
+/* ══════════════════════════════════════════
+   CARRITO
+══════════════════════════════════════════ */
+function agregarItem(prod){
+  const ex=S.carrito.find(i=>i.id===prod.id);
+  if(ex)ex.qty++;else S.carrito.push({...prod,qty:1});
+  renderCarrito();
+}
+function renderCarrito(){
+  const items=ge('carrito_items'),footer=ge('carrito_footer');if(!items)return;
+  if(!S.carrito.length){
+    items.innerHTML='<p style="color:var(--gr);font-size:13px;text-align:center;padding:16px;">Selecciona productos arriba</p>';
+    if(footer)footer.style.display='none';return;
+  }
+  const total=S.carrito.reduce((s,i)=>s+i.precio*i.qty,0);
+  items.innerHTML=S.carrito.map(i=>`
+    <div class="ci">
+      <div style="font-size:19px;flex-shrink:0;">${i.ico||'📦'}</div>
+      <div class="cin"><div class="cn">${i.nombre}</div><div class="cs">${fmt(i.precio)} c/u</div></div>
+      <div class="qw">
+        <button class="qb" onclick="cambQty(${i.id},-1)">−</button>
+        <span class="qn">${i.qty}</span>
+        <button class="qb" onclick="cambQty(${i.id},1)">+</button>
+      </div>
+      <div style="font-weight:900;color:var(--azm);font-size:13px;min-width:65px;text-align:right;">${fmt(i.precio*i.qty)}</div>
+    </div>`).join('')+`<div class="dv"></div><div class="ctot"><span>TOTAL</span><span class="tv">${fmt(total)}</span></div>`;
+  if(footer)footer.style.display='block';
+}
+window.cambQty=function(id,d){S.carrito=S.carrito.map(i=>i.id===id?{...i,qty:Math.max(0,i.qty+d)}:i).filter(i=>i.qty>0);renderCarrito()};
+function limpiarCarrito(){S.carrito=[];S.ollaQtys={da:0,dn:0,aa:0,an:0};renderCarrito();actualizarOllaQtys()}
+function actualizarOllaQtys(){['da','dn','aa','an'].forEach(k=>{const e=ge('oq_'+k);if(e)e.textContent='0'})}
+
+/* ══════════════════════════════════════════
+   CONFIRMAR VENTA
+══════════════════════════════════════════ */
+function confirmarVenta(){
+  if(!S.hermano){toast('Selecciona un hermano/a','error');return}
+  if(!S.carrito.length){toast('Agrega productos al carrito','error');return}
+  const ev=DB.getEv();
+  if(!ev){toast('Activa un evento en Configuración','warning');return}
+  const total=S.carrito.reduce((s,i)=>s+i.precio*i.qty,0);
+  if(S.modalidad==='abono'){
+    const sa=DB.getSaldoAbono(S.hermano.id);
+    if(sa<=0){
+      openModal(`<div class="mhdr"><h3>⚠️ Sin saldo de abono</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+      <div class="mbdy"><p style="font-size:14px;line-height:1.6;"><strong>${S.hermano.nombre}</strong> no tiene saldo de abono (${fmt(sa)}).<br/><br/>¿Cómo continuar?</p></div>
+      <div class="mftr" style="flex-direction:column;gap:7px;">
+        <button class="btn bp bbl" onclick="closeModal();S.modalidad='credito';ejecutarVenta()">📋 Registrar como crédito</button>
+        <button class="btn bgo bbl" onclick="closeModal();abrirModalAbono()">🏦 Registrar abono primero</button>
+        <button class="btn bg bbl" onclick="closeModal()">Cancelar</button>
+      </div>`);return;
+    }
+    if(sa<total){
+      openModal(`<div class="mhdr"><h3>⚠️ Saldo insuficiente</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+      <div class="mbdy"><p style="font-size:14px;line-height:1.6;">Saldo disponible: <strong style="color:var(--vd)">${fmt(sa)}</strong><br/>Total compra: <strong style="color:var(--azm)">${fmt(total)}</strong><br/>Diferencia: <strong style="color:var(--rd)">${fmt(total-sa)}</strong><br/><br/>¿Cómo manejar la diferencia?</p></div>
+      <div class="mftr" style="flex-direction:column;gap:7px;">
+        <button class="btn bp bbl" onclick="closeModal();ejecutarVenta(true)">Abono + resto como crédito</button>
+        <button class="btn bg bbl" onclick="closeModal()">Cancelar</button>
+      </div>`);return;
+    }
+  }
+  ejecutarVenta();
+}
+function ejecutarVenta(combinado=false){
+  const ev=DB.getEv();
+  const refEl=ge('ref_pago');if(refEl)S.refPago=refEl.value||'';
+  const total=S.carrito.reduce((s,i)=>s+i.precio*i.qty,0);
+  const tx={
+    id:uid(),hermanoId:S.hermano.id,hermanoNombre:S.hermano.nombre,hermanoIglesia:S.hermano.iglesia,hermanoTipo:S.hermano.tipo,
+    items:[...S.carrito],total,modalidad:S.modalidad,
+    medioPago:S.modalidad==='inmediato'?S.medioPago:(S.modalidad==='credito'?'pendiente':'abono'),
+    fotoPago:S.medioPago==='transferencia'?S.fotoPago:null,
+    refPago:S.medioPago==='transferencia'?S.refPago:null,
+    pagado:S.modalidad==='inmediato',
+    fechaPago:S.modalidad==='inmediato'?new Date().toISOString():null,
+    fecha:new Date().toISOString(),
+    tipo:S.modo,eventoId:ev?.id,eventoLabel:ev?.label,eventoTipo:ev?.tipo,eventoDia:ev?.diaActual||null,combinado
+  };
+  DB.addTx(tx);
+  toast(`✅ Venta registrada · ${fmt(total)}`,'success');
+  S.carrito=[];S.fotoPago=null;S.refPago='';
+  S.hermano=null;
+  closeAllModals();
+  // Re-renderizar la pantalla actual
+  if(S.modo==='tienda')renderVenta();
+  else if(S.modo==='olla')renderOlla();
+  else if(S.modo==='pan')renderPan();
+}
+
+/* ══════════════════════════════════════════
+   SETUP
+══════════════════════════════════════════ */
+function renderSetup(){
+  ge('app').innerHTML=`
+  <div id="setup">
+    <div class="scard su">
+      <div class="slogo">
+        <span class="star">${DB.getCfg()?.logoEmoji||'✡️'}</span>
+        <div class="sn">IDUNI</div>
+        <div class="ss">IGLESIA DE LA DOCTRINA UNIVERSAL DE ISRAEL</div>
+        <div style="margin-top:6px;color:var(--gr);font-size:11.5px;">Sistema Integral de Tienda y Servicios</div>
+      </div>
+      <div class="al ai" style="margin-bottom:18px;font-size:12.5px;">👋 Configura tu iglesia o campo real una sola vez. Aparecerá en todos los reportes.</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="fg"><label class="lbl">Nombre de la Iglesia / Campo Real</label>
+          <input class="inp" id="s_nom" placeholder="Ej: Iglesia IDUNI Acacías Meta" maxlength="80" value="${DB.getCfg()?.nombre||''}"/></div>
+        <div class="fr fr2">
+          <div class="fg"><label class="lbl">Departamento</label><input class="inp" id="s_dpto" placeholder="Ej: Meta" value="${DB.getCfg()?.dpto||''}"/></div>
+          <div class="fg"><label class="lbl">Ciudad / Municipio</label><input class="inp" id="s_ciudad" placeholder="Ej: Acacías" value="${DB.getCfg()?.ciudad||''}"/></div>
+        </div>
+        <div class="fg"><label class="lbl">Teléfono (opcional)</label><input class="inp" id="s_tel" type="tel" placeholder="300..." value="${DB.getCfg()?.tel||''}"/></div>
+        <div class="fg"><label class="lbl">Tipo de lugar</label>
+          <div style="display:flex;gap:8px;margin-top:3px;">
+            <div class="chip${(DB.getCfg()?.tipo||'iglesia')==='iglesia'?' sel':''}" id="tl_igl" onclick="selTL('iglesia')">🏛️ Iglesia</div>
+            <div class="chip${DB.getCfg()?.tipo==='campo'?' sel':''}" id="tl_cam" onclick="selTL('campo')">🌿 Campo Real</div>
+          </div>
+        </div>
+        <div class="fg"><label class="lbl">Logo de la iglesia</label>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:4px;">
+            <div style="width:64px;height:64px;border-radius:50%;border:3px solid var(--do);overflow:hidden;background:var(--azg);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:30px;" id="logo_preview">
+              ${DB.getCfg()?.logoImg?`<img src="${DB.getCfg().logoImg}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>`:(DB.getCfg()?.logoEmoji||'✡️')}
+            </div>
+            <div style="flex:1;">
+              <button class="btn bg bsm bbl" onclick="ge('logo_file').click()" style="margin-bottom:6px;">📷 Subir foto / logo</button>
+              <input type="file" id="logo_file" accept="image/*" style="display:none" onchange="cargarLogoImg(this)"/>
+              <div style="font-size:11px;color:var(--gr);">O elige un emoji:</div>
+              <div class="ipick" id="logo_pick" style="margin-top:4px;">
+                ${['✡️','🕍','🙏','⭐','🌟','🕊️','📜','🌿','🌾','🏛️','🔯','💫'].map(e=>`<span${(DB.getCfg()?.logoEmoji||'✡️')===e&&!DB.getCfg()?.logoImg?' class="selico"':''} onclick="selLogo('${e}',this)">${e}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn bp blg bbl" onclick="guardarSetup()" style="margin-top:6px;">✅ Guardar y comenzar</button>
+      </div>
+      <div style="margin-top:14px;text-align:center;font-size:11px;color:var(--gr);">Los datos se guardan en este dispositivo. Funciona sin internet. 🔒</div>
+    </div>
+  </div>`;
+  window._tipoLugar=DB.getCfg()?.tipo||'iglesia';
+  window._logoEmoji=DB.getCfg()?.logoEmoji||'✡️';
+}
+window.selTL=function(t){window._tipoLugar=t;['igl','cam'].forEach(x=>{const c=ge('tl_'+x);if(c)c.className='chip'+(x===(t==='iglesia'?'igl':'cam')?' sel':'')})};
+window.selLogo=function(e,span){
+  window._logoEmoji=e;window._logoImg=null;
+  document.querySelectorAll('#logo_pick span').forEach(s=>s.classList.remove('selico'));
+  span.classList.add('selico');
+  const prev=ge('logo_preview');if(prev)prev.innerHTML=e;
+};
+window.cargarLogoImg=async function(input){
+  if(!input.files?.[0])return;
+  const b64=await fileToB64(input.files[0]);
+  window._logoImg=b64;window._logoEmoji=null;
+  document.querySelectorAll('#logo_pick span').forEach(s=>s.classList.remove('selico'));
+  const prev=ge('logo_preview');
+  if(prev)prev.innerHTML=`<img src="${b64}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>`;
+  toast('Logo cargado ✓','success');
+};
+window.guardarSetup=function(){
+  const nom=(ge('s_nom').value||'').trim(),ciudad=(ge('s_ciudad').value||'').trim();
+  if(!nom||!ciudad){toast('Completa el nombre y la ciudad','error');return}
+  DB.setCfg({nombre:nom,dpto:ge('s_dpto').value||'',ciudad,tel:ge('s_tel').value||'',
+    tipo:window._tipoLugar||'iglesia',
+    logoEmoji:window._logoImg?null:(window._logoEmoji||'✡️'),
+    logoImg:window._logoImg||null,
+    fechaCreacion:new Date().toISOString()});
+  toast('¡Configuración guardada! 🙏','success');setTimeout(()=>App.init(),700);
+};
+
+/* ══════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════ */
+function renderDashboard(){
+  const cfg=DB.getCfg()||{},ev=DB.getEv();
+  const evdef=ev?EVDEF.find(e=>e.tipo===ev.tipo):null;
+  const esFiesta=ev&&ev.tipo!=='sabado'&&ev.tipo!=='nueva_luna';
+  const txHoy=DB.getTxs().filter(t=>t.fecha&&t.fecha.startsWith(isoHoy()));
+  const totHoy=txHoy.reduce((s,t)=>s+t.total,0);
+  const pendHoy=txHoy.filter(t=>!t.pagado).reduce((s,t)=>s+t.total,0);
+  let statsEv='';
+  if(ev){
+    const txEv=DB.getTxs().filter(t=>t.eventoId===ev.id);
+    const totEv=txEv.reduce((s,t)=>s+t.total,0),pendEv=txEv.filter(t=>!t.pagado).reduce((s,t)=>s+t.total,0);
+    statsEv=`<div class="card" style="margin-top:12px;">
+      <div class="ctitle">${evdef?.icon} Evento: ${ev.label}</div>
+      <div class="sgrid">
+        <div class="sc"><div class="si">📝</div><div class="sl">Transacciones</div><div class="sv">${txEv.length}</div></div>
+        <div class="sc"><div class="si">💰</div><div class="sl">Total evento</div><div class="sv" style="font-size:14px;">${fmt(totEv)}</div></div>
+        <div class="sc" style="border-left-color:var(--vd)"><div class="si">✅</div><div class="sl">Cobrado</div><div class="sv" style="color:var(--vd);font-size:14px;">${fmt(totEv-pendEv)}</div></div>
+        <div class="sc" style="border-left-color:var(--rd)"><div class="si">⏳</div><div class="sl">Pendiente</div><div class="sv" style="color:var(--rd);font-size:14px;">${fmt(pendEv)}</div></div>
+      </div>
+      ${esFiesta?`<div style="margin-top:12px;"><div style="font-size:11px;font-weight:800;color:var(--gr);margin-bottom:7px;text-transform:uppercase;">Día de la fiesta</div>
+      <div class="dgrid">${[1,2,3,4,5,6,7,8].map(d=>`<div class="db${ev.diaActual==d?' sel':''}" onclick="cambiarDia(${d})"><span class="dn2">${d}</span><span class="dl2">Día ${d}</span></div>`).join('')}</div></div>`:''}
+    </div>`;
+  }
+  ren('#main',`<div class="fi">
+    <div class="dhero">
+      <div class="dn">${cfg.logoEmoji||'✡️'} ${cfg.nombre||'IDUNI'}</div>
+      <div class="dl">🏛️ ${cfg.tipo==='campo'?'Campo Real':'Iglesia'} — ${cfg.ciudad||''}, ${cfg.dpto||''}</div>
+      <div style="margin-top:8px;font-size:11.5px;color:rgba(255,255,255,.7);">📅 ${hoy()}</div>
+      ${ev?`<div class="devb">${evdef?.icon} ${ev.label}${ev.diaActual?' · Día '+ev.diaActual:''}</div>`:''}
+    </div>
+    ${!ev?`<div class="al aw" style="margin-bottom:12px;">⚠️ Sin evento activo. Ve a <strong>Configuración → Activar Evento</strong> antes de vender.</div>`:''}
+    <div class="mgrid">
+      <div class="mcard mn" onclick="App.setTab('venta')"><div class="mi">🛒</div><div class="mm">Tienda</div><div class="md">Venta de productos</div></div>
+      <div class="mcard mn" onclick="App.setTab('olla')"><div class="mi">🍲</div><div class="mm">Olla Común</div><div class="md">Desayunos y almuerzos</div></div>
+      ${esFiesta?`<div class="mcard mf" onclick="App.setTab('pan')"><div class="mi">🥖</div><div class="mm">Panadería</div><div class="md">Solo en fiestas</div></div>`:''}
+      <div class="mcard mn" onclick="App.setTab('cuentas')"><div class="mi">📋</div><div class="mm">Cuentas</div><div class="md">Saldos y pagos</div></div>
+      <div class="mcard mn" onclick="App.setTab('reportes')"><div class="mi">📊</div><div class="mm">Reportes</div><div class="md">Contabilidad</div></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">📈 Resumen de hoy</div>
+      <div class="sgrid">
+        <div class="sc"><div class="si">🧾</div><div class="sl">Ventas hoy</div><div class="sv">${txHoy.length}</div></div>
+        <div class="sc"><div class="si">💰</div><div class="sl">Total hoy</div><div class="sv" style="font-size:14px;">${fmt(totHoy)}</div></div>
+        <div class="sc" style="border-left-color:var(--rd)"><div class="si">⏳</div><div class="sl">Por cobrar</div><div class="sv" style="color:var(--rd);font-size:14px;">${fmt(pendHoy)}</div></div>
+        <div class="sc" style="border-left-color:var(--vd)"><div class="si">✅</div><div class="sl">Cobrado</div><div class="sv" style="color:var(--vd);font-size:14px;">${fmt(totHoy-pendHoy)}</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <div class="ctitle">⚡ Acciones rápidas</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn bp" onclick="App.setTab('hermanos')">👥 Nuevo hermano/a</button>
+        <button class="btn bgo" onclick="abrirModalAbono()">🏦 Registrar abono</button>
+        <button class="btn bg" onclick="App.setTab('historial')">📜 Ver historial</button>
+      </div>
+    </div>
+    ${statsEv}
+  </div>`);
+}
+window.cambiarDia=function(d){const ev=DB.getEv();if(!ev)return;ev.diaActual=d;DB.setEv(ev);App.refreshHeader();renderDashboard();toast('Día '+d+' activado','success')};
+
+/* ══════════════════════════════════════════
+   TIENDA
+══════════════════════════════════════════ */
+function renderVenta(){
+  S.modo='tienda';S.carrito=[];S.hermano=null;S.modalidad='inmediato';S.medioPago='efectivo';S.fotoPago=null;S.refPago='';
+  const ev=DB.getEv();
+  ren('#main',`<div class="fi">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctitle">🛒 Tienda</div>
+      ${!ev?`<div class="al aw" style="margin-bottom:10px;">⚠️ Activa un evento en Configuración primero.</div>`:''}
+      ${compSelectorHermano('vt')}
+      <div style="height:10px;"></div>
+      ${compModalidad()}
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctitle">📦 Productos</div>
+      <div style="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:none;margin-bottom:8px;" id="cat_row">
+        <span class="chip sel" onclick="filtCat('Todos',this)">Todos</span>
+        ${CATS.map(c=>`<span class="chip" onclick="filtCat('${c}',this)">${c}</span>`).join('')}
+      </div>
+      <input class="inp" placeholder="🔍 Buscar producto..." oninput="buscarProd(this.value)" style="margin-bottom:8px;"/>
+      <div class="pgrid" id="prod_grid">${renderProdGrid(DB.getProds())}</div>
+    </div>
+    <div class="card" id="carrito_card">
+      <div class="ctitle">🧾 Carrito</div>
+      <div id="carrito_items"><p style="color:var(--gr);font-size:13px;text-align:center;padding:14px;">Selecciona productos arriba</p></div>
+      <div id="carrito_footer" style="display:none;">
+        <div style="height:10px;"></div>
+        ${compMedioPago()}
+        <div style="height:10px;"></div>
+        <button class="btn bp blg bbl" onclick="confirmarVenta()">✅ Registrar Venta</button>
+        <button class="btn bg bbl" style="margin-top:7px;" onclick="limpiarCarrito();renderCarrito()">🗑️ Limpiar carrito</button>
+      </div>
+    </div>
+  </div>`);
+  window._catSel='Todos';window._busqProd='';
+}
+function renderProdGrid(prods){
+  if(!prods.length)return'<p style="color:var(--gr);font-size:13px;text-align:center;padding:20px;grid-column:1/-1;">Sin resultados</p>';
+  return prods.map(p=>`
+    <div class="pc" onclick="clickProd(${p.id})">
+      <div class="pi">${p.icoImg?`<img src="${p.icoImg}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;"/>`:p.ico||'📦'}</div>
+      <div class="pn">${p.nombre}</div>
+      <div class="ps">${p.marca||''} ${p.tamano?'· '+p.tamano:''}</div>
+      <div class="pp">${fmt(p.precio)}</div>
+      ${p.stock<5?`<div style="margin-top:3px;"><span class="bdg br">Stock: ${p.stock}</span></div>`:''}
+    </div>`).join('');
+}
+// Usar ID para buscar producto en vez de pasar objeto por onclick
+window.clickProd=function(id){const p=DB.getProds().find(x=>x.id===id);if(p)agregarItem(p)};
+window._catSel='Todos';window._busqProd='';
+window.filtCat=function(cat,chip){
+  window._catSel=cat;
+  document.querySelectorAll('#cat_row .chip').forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');actualizarProdGrid();
+};
+window.buscarProd=function(q){window._busqProd=q;actualizarProdGrid()};
+function actualizarProdGrid(){
+  const prods=DB.getProds().filter(p=>{
+    const cOk=window._catSel==='Todos'||p.cat===window._catSel;
+    const bOk=!window._busqProd||p.nombre.toLowerCase().includes(window._busqProd.toLowerCase())||(p.marca||'').toLowerCase().includes(window._busqProd.toLowerCase());
+    return cOk&&bOk;
+  });
+  const g=ge('prod_grid');if(g)g.innerHTML=renderProdGrid(prods);
+}
+
+/* ══════════════════════════════════════════
+   OLLA COMÚN
+══════════════════════════════════════════ */
+function renderOlla(){
+  S.modo='olla';S.carrito=[];S.hermano=null;S.modalidad='inmediato';S.medioPago='efectivo';S.fotoPago=null;S.refPago='';
+  S.ollaQtys={da:0,dn:0,aa:0,an:0};
+  const po=DB.getPOlla();
+  const ops=[{k:'da',n:'Desayuno Adulto',i:'☕',p:po.da},{k:'dn',n:'Desayuno Niño',i:'🧃',p:po.dn},{k:'aa',n:'Almuerzo Adulto',i:'🍽️',p:po.aa},{k:'an',n:'Almuerzo Niño',i:'🍱',p:po.an}];
+  ren('#main',`<div class="fi">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctitle">🍲 Olla Común</div>
+      ${compSelectorHermano('vt')}
+      <div style="height:10px;"></div>
+      ${compModalidad()}
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="ctitle" style="margin-bottom:0;">🍽️ Platos</div>
+        <button class="btn bg bsm" onclick="editarPreciosOlla()">✏️ Precios</button>
+      </div>
+      <div class="ogrid">
+        ${ops.map(o=>`<div class="oi">
+          <div class="oico">${o.i}</div><div class="onm">${o.n}</div>
+          <div class="opr">${fmt(o.p)}</div>
+          <div class="qw" style="justify-content:center;">
+            <button class="qb" onclick="cambOlla('${o.k}',-1)">−</button>
+            <span class="qn" id="oq_${o.k}">0</span>
+            <button class="qb" onclick="cambOlla('${o.k}',1)">+</button>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div style="margin-top:14px;border-top:2px dashed var(--azp);padding-top:12px;">
+        <div style="font-weight:800;font-size:12.5px;color:var(--azm);margin-bottom:8px;">➕ Extras / Adiciones personalizadas</div>
+        <div id="olla_extras_lista"></div>
+        <button class="btn bg bsm" style="margin-top:6px;" onclick="agregarExtraOlla()">➕ Agregar extra</button>
+      </div>
+    </div>
+    <div class="card" id="carrito_card">
+      <div class="ctitle">🧾 Resumen del pedido</div>
+      <div id="carrito_items"><p style="color:var(--gr);font-size:13px;text-align:center;padding:14px;">Selecciona platos arriba</p></div>
+      <div id="carrito_footer" style="display:none;">
+        <div style="height:10px;"></div>
+        ${compMedioPago()}
+        <div style="height:10px;"></div>
+        <button class="btn bp blg bbl" onclick="confirmarVenta()">✅ Registrar Pedido</button>
+        <button class="btn bg bbl" style="margin-top:7px;" onclick="limpiarCarrito();renderCarrito();actualizarListaExtras()">🗑️ Limpiar</button>
+      </div>
+    </div>
+  </div>`);
+  S.medioPago='efectivo';
+}
+window.cambOlla=function(k,d){
+  const po=DB.getPOlla();
+  const map={da:{id:'_da',nombre:'Desayuno Adulto',precio:po.da,ico:'☕'},dn:{id:'_dn',nombre:'Desayuno Niño',precio:po.dn,ico:'🧃'},aa:{id:'_aa',nombre:'Almuerzo Adulto',precio:po.aa,ico:'🍽️'},an:{id:'_an',nombre:'Almuerzo Niño',precio:po.an,ico:'🍱'}};
+  S.ollaQtys[k]=Math.max(0,(S.ollaQtys[k]||0)+d);
+  const qe=ge('oq_'+k);if(qe)qe.textContent=S.ollaQtys[k];
+  S.carrito=S.carrito.filter(i=>!['_da','_dn','_aa','_an'].includes(i.id));
+  Object.entries(S.ollaQtys).forEach(([kk,q])=>{if(q>0)S.carrito.push({...map[kk],qty:q})});
+  renderCarrito();
+};
+window.editarPreciosOlla=function(){
+  const po=DB.getPOlla();
+  openModal(`<div class="mhdr"><h3>✏️ Precios Olla/Restaurante</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">
+    <div class="fr fr2">
+      ${[['da','Desayuno Adulto ☕'],['dn','Desayuno Niño 🧃'],['aa','Almuerzo Adulto 🍽️'],['an','Almuerzo Niño 🍱']].map(([k,l])=>`<div class="fg"><label class="lbl">${l}</label><input class="inp" id="op_${k}" type="number" value="${po[k]}"/></div>`).join('')}
+    </div>
+  </div>
+  <div class="mftr">
+    <button class="btn bg" onclick="closeModal()">Cancelar</button>
+    <button class="btn bs" onclick="DB.setPOlla({da:+ge('op_da').value,dn:+ge('op_dn').value,aa:+ge('op_aa').value,an:+ge('op_an').value});closeModal();toast('Precios actualizados','success');if(S.modo==='olla')renderOlla();">💾 Guardar</button>
+  </div>`);
+};
+
+window.agregarExtraOlla=function(){
+  openModal(`
+  <div class="mhdr"><h3>➕ Agregar Extra</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">
+    <div style="font-size:13px;color:var(--gr);margin-bottom:12px;">
+      Agrega cualquier producto o servicio adicional al pedido de olla común.<br/>
+      Ej: Arepa extra, Jugo, Tinto, Sopa adicional...
+    </div>
+    <div class="fg" style="margin-bottom:10px;">
+      <label class="lbl">Nombre del extra</label>
+      <input class="inp" id="ex_nom" placeholder="Ej: Arepa extra, Jugo de naranja, Tinto..." autocomplete="off"/>
+    </div>
+    <div class="fg" style="margin-bottom:10px;">
+      <label class="lbl">Precio (COP)</label>
+      <input class="inp" id="ex_pre" type="number" placeholder="0" min="0" style="font-size:17px;font-weight:800;text-align:center;"/>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:4px;">
+      <span style="font-size:11px;font-weight:700;color:var(--gr);align-self:center;">Precios rápidos:</span>
+      ${[1000,1500,2000,2500,3000,4000,5000].map(v=>`<button class="btn bg bsm" onclick="ge('ex_pre').value='${v}'">${fmt(v)}</button>`).join('')}
+    </div>
+    <div class="fg" style="margin-top:10px;">
+      <label class="lbl">Cantidad</label>
+      <div class="qw" style="justify-content:center;margin-top:4px;">
+        <button class="qb" onclick="const i=ge('ex_qty');i.value=Math.max(1,+i.value-1)">−</button>
+        <input id="ex_qty" type="number" value="1" min="1" style="width:60px;text-align:center;font-weight:900;font-size:18px;border:2px solid var(--azp);border-radius:8px;padding:4px;"/>
+        <button class="qb" onclick="const i=ge('ex_qty');i.value=+i.value+1">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="mftr">
+    <button class="btn bg" onclick="closeModal()">Cancelar</button>
+    <button class="btn bs blg" onclick="confirmarExtraOlla()">✅ Agregar al pedido</button>
+  </div>`);
+  setTimeout(()=>ge('ex_nom')?.focus(),200);
+};
+
+window.confirmarExtraOlla=function(){
+  const nom=(ge('ex_nom')?.value||'').trim();
+  const pre=parseFloat(ge('ex_pre')?.value||0);
+  const qty=parseInt(ge('ex_qty')?.value||1);
+  if(!nom){toast('Escribe el nombre del extra','error');return}
+  if(!pre||pre<=0){toast('Escribe el precio','error');return}
+  // Crear id único para este extra
+  const exId='extra_'+uid();
+  // Agregar al carrito
+  const ex={id:exId,nombre:nom,precio:pre,ico:'⭐',qty};
+  S.carrito.push(ex);
+  renderCarrito();
+  // Mostrar en la lista de extras
+  actualizarListaExtras();
+  closeModal();
+  toast(`"${nom}" agregado al pedido ✓`,'success');
+};
+
+function actualizarListaExtras(){
+  const cont=ge('olla_extras_lista');if(!cont)return;
+  const extras=S.carrito.filter(i=>String(i.id).startsWith('extra_'));
+  if(!extras.length){cont.innerHTML='';return}
+  cont.innerHTML=extras.map(e=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--azg);border-radius:9px;margin-bottom:5px;">
+      <span style="font-size:16px;">⭐</span>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:13px;">${e.nombre}</div>
+        <div style="font-size:11.5px;color:var(--gr);">${fmt(e.precio)} × ${e.qty}</div>
+      </div>
+      <div style="font-weight:800;color:var(--azm);">${fmt(e.precio*e.qty)}</div>
+      <button class="btn bd bsm" onclick="quitarExtraOlla('${e.id}')">✕</button>
+    </div>`).join('');
+}
+
+window.quitarExtraOlla=function(exId){
+  S.carrito=S.carrito.filter(i=>i.id!==exId);
+  actualizarListaExtras();
+  renderCarrito();
+};
+
+/* ══════════════════════════════════════════
+   PANADERÍA
+══════════════════════════════════════════ */
+function renderPan(){
+  S.modo='pan';S.carrito=[];S.hermano=null;S.modalidad='inmediato';S.medioPago='efectivo';S.fotoPago=null;S.refPago='';
+  ren('#main',`<div class="fi">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctitle">🥖 Panadería</div>
+      ${compSelectorHermano('vt')}
+      <div style="height:10px;"></div>
+      ${compModalidad()}
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="ctitle" style="margin-bottom:0;">🥖 Productos</div>
+        <button class="btn bg bsm" onclick="editarPreciosPan()">✏️ Precios</button>
+      </div>
+      <div class="pgrid">${DB.getPPan().map(p=>`
+        <div class="pc" onclick="agregarItem({id:'pan_${p.id}',nombre:'${p.nombre}',precio:${p.precio},ico:'${p.ico}'})">
+          <div class="pi">${p.ico}</div><div class="pn">${p.nombre}</div><div class="pp">${fmt(p.precio)}</div>
+        </div>`).join('')}</div>
+    </div>
+    <div class="card" id="carrito_card">
+      <div class="ctitle">🧾 Carrito</div>
+      <div id="carrito_items"><p style="color:var(--gr);font-size:13px;text-align:center;padding:14px;">Selecciona productos</p></div>
+      <div id="carrito_footer" style="display:none;">
+        <div style="height:10px;"></div>
+        ${compMedioPago()}
+        <div style="height:10px;"></div>
+        <button class="btn bp blg bbl" onclick="confirmarVenta()">✅ Registrar Venta</button>
+        <button class="btn bg bbl" style="margin-top:7px;" onclick="limpiarCarrito();renderCarrito()">🗑️ Limpiar</button>
+      </div>
+    </div>
+  </div>`);
+}
+window.editarPreciosPan=function(){
+  const pp=DB.getPPan();
+  openModal(`<div class="mhdr"><h3>✏️ Precios Panadería</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy"><div class="fr fr2">${pp.map(p=>`<div class="fg"><label class="lbl">${p.ico} ${p.nombre}</label><input class="inp" id="pp_${p.id}" type="number" value="${p.precio}"/></div>`).join('')}</div></div>
+  <div class="mftr"><button class="btn bg" onclick="closeModal()">Cancelar</button>
+  <button class="btn bs" onclick="DB.setPPan(DB.getPPan().map(p=>({...p,precio:+(ge('pp_'+p.id)?.value||p.precio)})));closeModal();toast('Precios actualizados','success');if(S.modo==='pan')renderPan();">💾 Guardar</button></div>`);
+};
+
+/* ══════════════════════════════════════════
+   CUENTAS
+══════════════════════════════════════════ */
+function renderCuentas(){
+  const herm=DB.getHerm();
+  const res=herm.map(h=>({...h,dc:DB.getDeuda(h.id),sa:DB.getSaldoAbono(h.id)}));
+  const conDeuda=res.filter(h=>h.dc>0),conAbono=res.filter(h=>h.sa>0);
+  window._cuentasRes=res;window._filtroC='todos';window._busqC='';
+  ren('#main',`<div class="fi">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctitle">📋 Cuentas de la Hermandad</div>
+      <div class="sgrid" style="margin-bottom:12px;">
+        <div class="sc" style="border-left-color:var(--rd)"><div class="si">⏳</div><div class="sl">Con deuda</div><div class="sv" style="color:var(--rd)">${conDeuda.length}</div></div>
+        <div class="sc" style="border-left-color:var(--vd)"><div class="si">🏦</div><div class="sl">Con abono</div><div class="sv" style="color:var(--vd)">${conAbono.length}</div></div>
+        <div class="sc"><div class="si">💰</div><div class="sl">Total pendiente</div><div class="sv" style="font-size:14px;">${fmt(conDeuda.reduce((s,h)=>s+h.dc,0))}</div></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="chip sel" onclick="filtCuenta('todos',this)">Todos (${res.length})</span>
+        <span class="chip" onclick="filtCuenta('deuda',this)">Deuda (${conDeuda.length})</span>
+        <span class="chip" onclick="filtCuenta('abono',this)">Abono (${conAbono.length})</span>
+      </div>
+      <input class="inp" placeholder="🔍 Buscar..." oninput="busqCuenta(this.value)"/>
+    </div>
+    <div id="lista_cuentas">${res.map(h=>cardCuenta(h)).join('')}</div>
+  </div>`);
+}
+function cardCuenta(h){
+  let badge=h.dc>0?`<span class="bdg br">Debe ${fmt(h.dc)}</span>`:h.sa>0?`<span class="bdg bgn">Abono ${fmt(h.sa)}</span>`:`<span class="bdg bgr">Al día ✓</span>`;
+  return `<div class="card" style="margin-bottom:9px;cursor:pointer;" onclick="verCuenta(${h.id})">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="hav">${inic(h.nombre)}</div>
+      <div style="flex:1;"><div style="font-weight:800;font-size:13.5px;">${h.nombre}</div>
+        <div style="font-size:11.5px;color:var(--gr);">${h.tipo==='hermana'?'Hermana':h.tipo==='invitado'?'Invitado/a':h.tipo==='nino'?'Niño/a':'Hermano'} · ${h.iglesia}</div></div>
+      <div style="text-align:right;">${badge}</div>
+      <div style="color:var(--gr);font-size:18px;">›</div>
+    </div>
+  </div>`;
+}
+window.filtCuenta=function(f,chip){window._filtroC=f;document.querySelectorAll('#main .chip').forEach(c=>c.classList.remove('sel'));chip.classList.add('sel');actualizarListaCuentas()};
+window.busqCuenta=function(q){window._busqC=q;actualizarListaCuentas()};
+function actualizarListaCuentas(){
+  const q=(window._busqC||'').toLowerCase();let lista=window._cuentasRes||[];
+  if(window._filtroC==='deuda')lista=lista.filter(h=>h.dc>0);
+  else if(window._filtroC==='abono')lista=lista.filter(h=>h.sa>0);
+  if(q)lista=lista.filter(h=>h.nombre.toLowerCase().includes(q)||(h.iglesia||'').toLowerCase().includes(q));
+  const c=ge('lista_cuentas');if(c)c.innerHTML=lista.map(h=>cardCuenta(h)).join('')||'<p style="color:var(--gr);text-align:center;padding:24px;">Sin resultados</p>';
+}
+window.verCuenta=function(hId){
+  const h=DB.getHerm().find(x=>x.id===hId);
+  const txs=DB.getTxs().filter(t=>t.hermanoId===hId&&!t.pagado&&t.modalidad==='credito');
+  const dc=DB.getDeuda(hId),sa=DB.getSaldoAbono(hId);
+  openModal(`<div class="mhdr"><h3>👤 ${h?.nombre}</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">
+    <div style="font-size:12px;color:var(--gr);margin-bottom:10px;">${h?.tipo==='hermana'?'👩 Hermana':'👨 Hermano'} · 🏛️ ${h?.iglesia} · 📞 ${h?.tel||'—'}</div>
+    <div class="sbox ${sa>0?'fav':dc>0?'deu':'neu'}">
+      <div><div class="slbl">Saldo abono</div><div class="sval" style="color:${sa>0?'var(--vd)':sa<0?'var(--rd)':'var(--gr)'}">${fmt(sa)}</div></div>
+      <div style="text-align:right;"><div class="slbl">Crédito pendiente</div><div class="sval" style="color:${dc>0?'var(--rd)':'var(--vd)'}">${dc>0?fmt(dc):'$0'}</div></div>
+    </div>
+    ${txs.length?`<div style="margin-top:12px;">
+      <div style="font-weight:800;font-size:12.5px;margin-bottom:7px;color:var(--azm);">⏳ Créditos pendientes</div>
+      <div class="tw"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Total</th><th>Pagar</th></tr></thead><tbody>
+        ${txs.map(t=>`<tr><td style="font-size:11px;">${fmtDT(t.fecha)}</td><td>${t.tipo==='olla'?'🍲':t.tipo==='pan'?'🥖':'🛒'}</td>
+          <td style="font-weight:800;color:var(--rd);">${fmt(t.total)}</td>
+          <td><button class="btn bs bsm" onclick="pagarTx('${t.id}',${hId})">✔ Pagar</button></td></tr>`).join('')}
+      </tbody></table></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn bs" onclick="pagarTodoCredito(${hId})">✅ Pagar todo (${fmt(dc)})</button>
+        <button class="btn bg bsm" onclick="closeModal();abrirModalAbono(${hId})">🏦 Abono</button>
+        <button class="btn bo bsm" onclick="enviarWA(${hId})">📱 WhatsApp</button>
+      </div>
+    </div>`:`<div class="al ag" style="margin-top:10px;">✅ Sin créditos pendientes</div>`}
+  </div>`);
+};
+window.pagarTx=function(txId,hId){
+  openModal(`<div class="mhdr"><h3>💰 Registrar Pago</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">${compMedioPago()}</div>
+  <div class="mftr"><button class="btn bg" onclick="closeModal()">Cancelar</button>
+  <button class="btn bs" onclick="ejecutarPagoTx('${txId}',${hId})">✅ Confirmar</button></div>`);
+  S.medioPago='efectivo';S.fotoPago=null;
+};
+window.ejecutarPagoTx=function(txId,hId){
+  const refEl=ge('ref_pago');
+  DB.updTx(txId,{pagado:true,fechaPago:new Date().toISOString(),medioPago:S.medioPago,fotoPago:S.fotoPago,refPago:refEl?.value||''});
+  closeAllModals();toast('Pago registrado ✓','success');renderCuentas();
+};
+window.pagarTodoCredito=async function(hId){
+  const ok=await confirmar('¿Registrar el pago de TODA la deuda de crédito?');if(!ok)return;
+  openModal(`<div class="mhdr"><h3>💰 Medio de pago — Todo</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">${compMedioPago()}</div>
+  <div class="mftr"><button class="btn bg" onclick="closeModal()">Cancelar</button>
+  <button class="btn bs" onclick="ejecutarPagarTodo(${hId})">✅ Confirmar</button></div>`);
+  S.medioPago='efectivo';S.fotoPago=null;
+};
+window.ejecutarPagarTodo=function(hId){
+  const refEl=ge('ref_pago');
+  DB.getTxs().filter(t=>t.hermanoId===hId&&!t.pagado&&t.modalidad==='credito')
+    .forEach(t=>DB.updTx(t.id,{pagado:true,fechaPago:new Date().toISOString(),medioPago:S.medioPago,fotoPago:S.fotoPago,refPago:refEl?.value||''}));
+  closeAllModals();toast('Todos los créditos pagados ✓','success');renderCuentas();
+};
+window.enviarWA=function(hId){
+  const h=DB.getHerm().find(x=>x.id===hId);
+  if(!h?.tel){toast('Sin teléfono registrado','error');return}
+  const txs=DB.getTxs().filter(t=>t.hermanoId===hId&&!t.pagado&&t.modalidad==='credito');
+  const cfg=DB.getCfg()||{};
+  const dc=DB.getDeuda(hId);
+  const lineas=txs.map(t=>`  • ${t.tipo==='olla'?'Olla':t.tipo==='pan'?'Panadería':'Tienda'} ${fmtD(t.fecha)} — ${fmt(t.total)}`).join('\n');
+  const msg=`🙏 Cordial saludo ${h.tipo==='hermana'?'Hermana':'Hermano'} *${h.nombre}*\n\nDesde *${cfg.nombre||'IDUNI'}* le informamos su saldo pendiente:\n\n${lineas||'Sin detalles'}\n\n💰 *TOTAL: ${fmt(dc)}*\n\nBendiciones ✡️\n_${cfg.nombre||'IDUNI'} — ${cfg.ciudad||''}_`;
+  abrirWA(h.tel,msg);
+};
+
+/* ══════════════════════════════════════════
+   MODAL ABONO
+══════════════════════════════════════════ */
+window.abrirModalAbono=function(hermId){
+  // Si viene con hermano preseleccionado, mostrar directamente sin selector
+  const h=hermId?DB.getHerm().find(x=>x.id===hermId):null;
+  const sa=h?DB.getSaldoAbono(h.id):0;
+  const dc=h?DB.getDeuda(h.id):0;
+  const saldoActual=h?`<div style="background:${sa>0?'#d5f5e3':sa<0?'#fce4e4':'var(--azg)'};border:2px solid ${sa>0?'#a9dfbf':sa<0?'#f5b7b1':'var(--azp)'};border-radius:10px;padding:11px 14px;margin-bottom:12px;">
+    <div style="font-size:11px;font-weight:800;color:var(--gr);text-transform:uppercase;margin-bottom:2px;">Saldo actual de abono</div>
+    <div style="font-size:22px;font-weight:900;color:${sa>0?'var(--vd)':sa<0?'var(--rd)':'var(--gr)'};">${fmt(sa)}</div>
+    ${dc>0?`<div style="font-size:12px;color:var(--rd);font-weight:700;margin-top:3px;">⚠️ Tiene deuda de crédito: ${fmt(dc)}</div>`:''}
+  </div>`:'';
+  openModal(`<div class="mhdr"><h3>🏦 Registrar Abono</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">
+    ${h?`<div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--azg);border-radius:10px;margin-bottom:12px;">
+      <div class="hav">${inic(h.nombre)}</div>
+      <div><div style="font-weight:800;">${h.nombre}</div><div style="font-size:11.5px;color:var(--gr);">${h.tipo==='hermana'?'Hermana':'Hermano'} · ${h.iglesia}</div></div>
+    </div>${saldoActual}`:compSelectorHermano('ab')}
+    <div style="height:4px;"></div>
+    <div class="fg"><label class="lbl">💰 Monto del abono</label>
+      <input class="inp" id="ab_monto" type="number" placeholder="Escribe el valor a abonar" min="0" style="font-size:18px;font-weight:800;text-align:center;padding:14px;"/>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px;">
+      ${[10000,20000,50000,100000].map(v=>`<button class="btn bg bsm" onclick="ge('ab_monto').value='${v}'">${fmt(v)}</button>`).join('')}
+    </div>
+    ${compMedioPago()}
+    <div style="height:8px;"></div>
+    <div class="fg"><label class="lbl">Observación (opcional)</label><input class="inp" id="ab_obs" placeholder="Ej: Abono para la fiesta de la Pascua"/></div>
+  </div>
+  <div class="mftr"><button class="btn bg" onclick="closeModal()">Cancelar</button>
+  <button class="btn bs blg" onclick="confirmarAbono(${hermId||'null'})">💾 Registrar Abono</button></div>`);
+  S.medioPago='efectivo';S.fotoPago=null;
+  if(!h){S.hermano=null;}
+};
+window.confirmarAbono=function(hermIdFijo){
+  // hermIdFijo = viene preseleccionado; null = viene del selector
+  const hId=hermIdFijo||S.hermano?.id;
+  const monto=parseFloat(ge('ab_monto')?.value||'0');
+  if(!hId){toast('Selecciona un hermano/a','error');return}
+  if(!monto||monto<=0){toast('Ingresa un monto válido','error');return}
+  const h=DB.getHerm().find(x=>x.id===hId);
+  const refEl=ge('ref_pago');
+  DB.addAbono({id:uid(),hermanoId:hId,hermanoNombre:h?.nombre,monto,
+    medio:S.medioPago,foto:S.fotoPago,ref:refEl?.value||'',
+    obs:ge('ab_obs')?.value||'',fecha:new Date().toISOString(),eventoId:DB.getEv()?.id||null});
+  const nuevoSaldo=DB.getSaldoAbono(hId);
+  toast(`✅ Abono de ${fmt(monto)} registrado · Nuevo saldo: ${fmt(nuevoSaldo)}`,'success',4000);
+  closeModal();
+  S.hermano=null;
+  // Refrescar la pantalla de venta si está abierta para que el cajero vea el nuevo saldo
+  if(S.modo==='tienda')renderVenta();
+  else if(S.modo==='olla')renderOlla();
+  else if(S.modo==='pan')renderPan();
+};
+
+/* ══════════════════════════════════════════
+   HISTORIAL
+══════════════════════════════════════════ */
+function renderHistorial(){
+  window._txsH=DB.getTxs().slice().reverse();
+  window._filtH={pagado:'todos',tipo:'todos',evento:'todos',q:''};
+  ren('#main',`<div class="fi">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctitle">📜 Historial de Transacciones</div>
+      <div class="fr fr2" style="margin-bottom:8px;">
+        <div class="fg"><label class="lbl">Estado</label><select class="sel" onchange="filtH('pagado',this.value)"><option value="todos">Todos</option><option value="false">Pendientes</option><option value="true">Pagados</option></select></div>
+        <div class="fg"><label class="lbl">Tipo</label><select class="sel" onchange="filtH('tipo',this.value)"><option value="todos">Todos</option><option value="tienda">🛒 Tienda</option><option value="olla">🍲 Olla</option><option value="pan">🥖 Panadería</option></select></div>
+        <div class="fg"><label class="lbl">Evento</label><select class="sel" onchange="filtH('evento',this.value)"><option value="todos">Todos</option>${EVDEF.map(e=>`<option value="${e.tipo}">${e.icon} ${e.label}</option>`).join('')}</select></div>
+        <div class="fg"><label class="lbl">Buscar</label><input class="inp" placeholder="Nombre o iglesia..." oninput="filtH('q',this.value)"/></div>
+      </div>
+      <div id="hist_stats"></div>
+    </div>
+    <div class="card"><div id="hist_tabla"></div></div>
+  </div>`);
+  actualizarHistorial();
+}
+window.filtH=function(k,v){window._filtH[k]=v;actualizarHistorial()};
+function actualizarHistorial(){
+  const f=window._filtH;let lista=window._txsH||[];
+  if(f.pagado!=='todos')lista=lista.filter(t=>String(t.pagado)===f.pagado);
+  if(f.tipo!=='todos')lista=lista.filter(t=>t.tipo===f.tipo);
+  if(f.evento!=='todos')lista=lista.filter(t=>t.eventoTipo===f.evento);
+  if(f.q)lista=lista.filter(t=>(t.hermanoNombre||'').toLowerCase().includes(f.q.toLowerCase())||(t.hermanoIglesia||'').toLowerCase().includes(f.q.toLowerCase()));
+  const tot=lista.reduce((s,t)=>s+t.total,0),pag=lista.filter(t=>t.pagado).reduce((s,t)=>s+t.total,0);
+  const st=ge('hist_stats');
+  if(st)st.innerHTML=`<div class="sgrid"><div class="sc"><div class="si">📝</div><div class="sl">Registros</div><div class="sv">${lista.length}</div></div>
+    <div class="sc"><div class="si">💰</div><div class="sl">Total</div><div class="sv" style="font-size:14px;">${fmt(tot)}</div></div>
+    <div class="sc" style="border-left-color:var(--vd)"><div class="si">✅</div><div class="sl">Pagado</div><div class="sv" style="color:var(--vd);font-size:14px;">${fmt(pag)}</div></div>
+    <div class="sc" style="border-left-color:var(--rd)"><div class="si">⏳</div><div class="sl">Pendiente</div><div class="sv" style="color:var(--rd);font-size:14px;">${fmt(tot-pag)}</div></div></div>`;
+  const tb=ge('hist_tabla');if(!tb)return;
+  if(!lista.length){tb.innerHTML='<p style="color:var(--gr);text-align:center;padding:24px;">Sin transacciones</p>';return}
+  tb.innerHTML=`<div class="tw"><table><thead><tr><th>Fecha</th><th>Hermano/a</th><th>Iglesia</th><th>Evento</th><th>Total</th><th>Modal.</th><th>Estado</th><th></th></tr></thead><tbody>
+    ${lista.map(t=>`<tr>
+      <td style="font-size:11px;white-space:nowrap;">${fmtDT(t.fecha)}</td>
+      <td style="font-weight:700;">${t.hermanoNombre||'—'}</td>
+      <td style="font-size:11px;">${t.hermanoIglesia||'—'}</td>
+      <td><span class="bdg bb" style="font-size:10px;">${t.eventoLabel||'—'}${t.eventoDia?' D'+t.eventoDia:''}</span></td>
+      <td style="font-weight:800;color:var(--azm);">${fmt(t.total)}</td>
+      <td><span class="bdg ${t.modalidad==='inmediato'?'bgn':t.modalidad==='abono'?'bgo2':'bli'}">${t.modalidad==='inmediato'?'Inmed.':t.modalidad==='abono'?'Abono':'Créd.'}</span></td>
+      <td><span class="bdg ${t.pagado?'bgn':'br'}">${t.pagado?'✅':'⏳'}</span></td>
+      <td style="display:flex;gap:4px;">
+        ${t.fotoPago?`<button class="btn bg bsm" onclick="verFoto('${t.fotoPago}')">📷</button>`:''}
+        <button class="btn bg bsm" onclick="verDetalleTx('${t.id}')">🔍</button>
+      </td>
+    </tr>`).join('')}
+  </tbody></table></div>`;
+}
+window.verFoto=function(src){openModal(`<div class="mhdr"><h3>📷 Comprobante</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div><div class="mbdy" style="text-align:center;"><img src="${src}" style="max-width:100%;border-radius:9px;"/></div>`)};
+window.verDetalleTx=function(txId){
+  const t=DB.getTxs().find(x=>x.id===txId);if(!t)return;
+  const total=t.items.reduce((s,i)=>s+i.precio*i.qty,0);
+  openModal(`<div class="mhdr"><h3>🔍 Detalle Transacción</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:12.5px;margin-bottom:12px;">
+      <div><b>Hermano/a:</b> ${t.hermanoNombre}</div><div><b>Iglesia:</b> ${t.hermanoIglesia||'—'}</div>
+      <div><b>Fecha:</b> ${fmtDT(t.fecha)}</div><div><b>Evento:</b> ${t.eventoLabel||'—'}${t.eventoDia?' D'+t.eventoDia:''}</div>
+      <div><b>Modalidad:</b> ${t.modalidad}</div><div><b>Estado:</b> ${t.pagado?'✅ Pagado':'⏳ Pendiente'}</div>
+      ${t.pagado?`<div><b>Pagado:</b> ${fmtD(t.fechaPago)}</div><div><b>Medio:</b> ${t.medioPago||'—'}</div>`:''}
+      ${t.refPago?`<div style="grid-column:1/-1;"><b>Referencia:</b> ${t.refPago}</div>`:''}
+    </div>
+    <div style="font-weight:800;font-size:11.5px;margin-bottom:7px;color:var(--azm);text-transform:uppercase;">Items</div>
+    ${t.items.map(i=>`<div class="ci"><div style="font-size:18px;">${i.ico||'📦'}</div><div class="cin"><div class="cn">${i.nombre}</div><div class="cs">${fmt(i.precio)} × ${i.qty}</div></div><div style="font-weight:900;color:var(--azm);">${fmt(i.precio*i.qty)}</div></div>`).join('')}
+    <div class="dv"></div><div class="ctot"><span>TOTAL</span><span class="tv">${fmt(total)}</span></div>
+    ${t.fotoPago?`<div style="margin-top:10px;"><b style="font-size:12px;">📷 Comprobante:</b><br/><img src="${t.fotoPago}" style="max-width:100%;border-radius:8px;margin-top:6px;"/></div>`:''}
+  </div>`);
+};
+
+/* ══════════════════════════════════════════
+   PRODUCTOS (catálogo)
+══════════════════════════════════════════ */
+function renderProductos(){
+  window._busqProd2='';
+  ren('#main',`<div class="fi">
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div class="ctitle" style="margin-bottom:0;">📦 Catálogo de Productos</div>
+        <button class="btn bp" onclick="formProd(null)">+ Nuevo Producto</button>
+      </div>
+      <input class="inp" style="margin-top:10px;" placeholder="🔍 Buscar producto..." oninput="busqProd2(this.value)"/>
+    </div>
+    <div id="tabla_prods" class="card">${tablaProd(DB.getProds())}</div>
+  </div>`);
+}
+window.busqProd2=function(q){window._busqProd2=q;const p=DB.getProds().filter(x=>!q||x.nombre.toLowerCase().includes(q.toLowerCase())||(x.marca||'').toLowerCase().includes(q.toLowerCase()));const c=ge('tabla_prods');if(c)c.innerHTML=tablaProd(p)};
+function tablaProd(prods){
+  if(!prods.length)return'<p style="color:var(--gr);text-align:center;padding:24px;">Sin productos</p>';
+  return`<div class="tw"><table><thead><tr><th></th><th>Nombre</th><th>Marca</th><th>Cat.</th><th>Precio</th><th>Stock</th><th></th></tr></thead><tbody>
+    ${prods.map(p=>`<tr>
+      <td style="font-size:22px;">${p.icoImg?`<img src="${p.icoImg}" style="width:36px;height:36px;object-fit:cover;border-radius:7px;"/>`:p.ico||'📦'}</td>
+      <td style="font-weight:700;">${p.nombre}<br/><span style="font-size:10.5px;color:var(--gr);">${p.tamano||''}</span></td>
+      <td style="font-size:11.5px;">${p.marca||'—'}</td>
+      <td><span class="bdg bb">${p.cat||'—'}</span></td>
+      <td style="font-weight:800;color:var(--azm);">${fmt(p.precio)}</td>
+      <td><span class="bdg ${p.stock<5?'br':'bgn'}">${p.stock}</span></td>
+      <td style="display:flex;gap:5px;">
+        <button class="btn bg bsm" onclick="formProd(${p.id})">✏️</button>
+        <button class="btn bd bsm" onclick="elimProd(${p.id})">🗑️</button>
+      </td>
+    </tr>`).join('')}
+  </tbody></table></div>`;
+}
+window.formProd=function(prodId){
+  const p=prodId?DB.getProds().find(x=>x.id===prodId):null;
+  window._icoSel=p?.ico||'📦';
+  openModal(`<div class="mhdr"><h3>${p?'✏️ Editar':'➕ Nuevo'} Producto</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">
+    <div class="fr fr2">
+      <div class="fg" style="grid-column:1/-1;"><label class="lbl">Nombre</label><input class="inp" id="pp_nom" value="${p?.nombre||''}" placeholder="Nombre del producto"/></div>
+      <div class="fg"><label class="lbl">Marca</label><input class="inp" id="pp_mar" value="${p?.marca||''}" placeholder="Marca"/></div>
+      <div class="fg"><label class="lbl">Tamaño</label><input class="inp" id="pp_tam" value="${p?.tamano||''}" placeholder="Ej: M, 500ml, A5"/></div>
+      <div class="fg"><label class="lbl">Categoría</label><select class="sel" id="pp_cat">${CATS.map(c=>`<option${p?.cat===c?' selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="fg"><label class="lbl">Precio (COP)</label><input class="inp" id="pp_pre" type="number" value="${p?.precio||''}" placeholder="0"/></div>
+      <div class="fg"><label class="lbl">Stock</label><input class="inp" id="pp_sto" type="number" value="${p?.stock||0}" placeholder="0"/></div>
+      <div class="fg" style="grid-column:1/-1;"><label class="lbl">Icono del producto</label>
+      <div class="fg" style="grid-column:1/-1;"><label class="lbl">Icono del producto</label>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <div style="width:52px;height:52px;border-radius:10px;border:2px solid var(--azp);background:var(--azg);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;overflow:hidden;" id="ico_preview">
+            ${p?.icoImg?`<img src="${p.icoImg}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"/>`:(p?.ico||'📦')}
+          </div>
+          <div><button class="btn bg bsm" onclick="ge('ico_file_input').click()">📷 Subir imagen</button>
+          <div style="font-size:10.5px;color:var(--gr);margin-top:3px;">Foto del producto</div></div>
+          <input type="file" id="ico_file_input" accept="image/*" style="display:none" onchange="cargarIcoProd(this)"/>
+        </div>
+        <div style="font-size:11px;color:var(--gr);margin-bottom:5px;">O elige un emoji:</div>
+        <div class="ipick" id="ico_pick" style="max-height:120px;overflow-y:auto;">
+          ${ICOS.map(e=>`<span${e===(p?.ico||'📦')&&!p?.icoImg?' class="selico"':''} onclick="selIco('${e}',this)">${e}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mftr"><button class="btn bg" onclick="closeModal()">Cancelar</button><button class="btn bs" onclick="guardarProd(${prodId||'null'})">💾 Guardar</button></div>`);
+};
+window.selIco=function(e,span){
+  window._icoSel=e;window._icoImg=null;
+  document.querySelectorAll('#ico_pick span').forEach(s=>s.classList.remove('selico'));
+  span.classList.add('selico');
+  const prev=ge('ico_preview');if(prev)prev.innerHTML=e;
+};
+window.cargarIcoProd=async function(input){
+  if(!input.files?.[0])return;
+  const b64=await fileToB64(input.files[0]);
+  window._icoImg=b64;window._icoSel=null;
+  document.querySelectorAll('#ico_pick span').forEach(s=>s.classList.remove('selico'));
+  const prev=ge('ico_preview');
+  if(prev)prev.innerHTML=`<img src="${b64}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"/>`;
+  toast('Imagen cargada ✓','success');
+};
+window.guardarProd=function(prodId){
+  const nom=(ge('pp_nom').value||'').trim(),pre=parseFloat(ge('pp_pre').value||0);
+  if(!nom||!pre){toast('Nombre y precio obligatorios','error');return}
+  const prod={id:prodId||uid(),nombre:nom,precio:pre,marca:ge('pp_mar').value||'',tamano:ge('pp_tam').value||'',cat:ge('pp_cat').value||'Otros',stock:parseInt(ge('pp_sto').value||0),
+    ico:window._icoImg?'📷':(window._icoSel||'📦'),
+    icoImg:window._icoImg||null};
+  const prods=DB.getProds();
+  DB.setProds(prodId?prods.map(p=>p.id===prodId?prod:p):[...prods,prod]);
+  closeModal();toast(prodId?'Producto actualizado':'Producto creado','success');renderProductos();
+};
+window.elimProd=async function(id){const ok=await confirmar('¿Eliminar este producto?');if(!ok)return;DB.setProds(DB.getProds().filter(p=>p.id!==id));toast('Eliminado','warning');renderProductos()};
+
+/* ══════════════════════════════════════════
+   HERMANOS
+══════════════════════════════════════════ */
+function renderHermanos(){
+  window._busqH='';
+  ren('#main',`<div class="fi">
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div class="ctitle" style="margin-bottom:0;">👥 Hermandad</div>
+        <div style="display:flex;gap:7px;">
+          <button class="btn bp" onclick="formHerm(null)">+ Agregar</button>
+          <button class="btn bg bsm" onclick="gestionIglesias()">🏛️ Iglesias</button>
+        </div>
+      </div>
+      <input class="inp" style="margin-top:10px;" placeholder="🔍 Buscar nombre, doc, iglesia..." oninput="busqHerm(this.value)"/>
+    </div>
+    <div id="lista_herm"></div>
+  </div>`);
+  actualizarListaHerm();
+}
+window.busqHerm=function(q){window._busqH=q;actualizarListaHerm()};
+function actualizarListaHerm(){
+  const q=(window._busqH||'').toLowerCase();
+  const lista=DB.getHerm().filter(h=>!q||h.nombre.toLowerCase().includes(q)||(h.doc||'').includes(q)||(h.iglesia||'').toLowerCase().includes(q));
+  const c=ge('lista_herm');if(!c)return;
+  if(!lista.length){c.innerHTML='<p style="color:var(--gr);text-align:center;padding:24px;">Sin resultados</p>';return}
+  c.innerHTML=`<div class="card"><div class="tw"><table>
+    <thead><tr><th>Nombre</th><th>Tipo</th><th>Doc.</th><th>Tel.</th><th>Iglesia</th><th>Saldo</th><th></th></tr></thead>
+    <tbody>${lista.map(h=>{
+      const dc=DB.getDeuda(h.id),sa=DB.getSaldoAbono(h.id);
+      return`<tr>
+        <td style="font-weight:700;">${h.nombre}</td>
+        <td><span class="bdg ${h.tipo==='hermana'?'bli':h.tipo==='invitado'?'bgo2':h.tipo==='nino'?'bgo2':'bb'}">${h.tipo==='hermana'?'Hermana':h.tipo==='invitado'?'Invitado/a':h.tipo==='nino'?'Niño/a':'Hermano'}</span></td>
+        <td style="font-family:monospace;font-size:11px;">${h.doc||'—'}</td>
+        <td style="font-size:11.5px;">${h.tel||'—'}</td>
+        <td><span class="bdg bb" style="font-size:10px;">${h.iglesia||'—'}</span></td>
+        <td>${dc>0?`<span class="bdg br">Debe ${fmt(dc)}</span>`:sa>0?`<span class="bdg bgn">Abono ${fmt(sa)}</span>`:`<span class="bdg bgr">Al día</span>`}</td>
+        <td style="display:flex;gap:4px;">
+          <button class="btn bg bsm" onclick="formHerm(${h.id})">✏️</button>
+          <button class="btn bo bsm" onclick="enviarWA(${h.id})">📱</button>
+        </td>
+      </tr>`;}).join('')}
+    </tbody></table></div></div>`;
+}
+window.formHerm=function(hId){
+  const h=hId?DB.getHerm().find(x=>x.id===hId):null;
+  const igls=DB.getIgl();
+  openModal(`<div class="mhdr"><h3>${h?'✏️ Editar':'➕ Registrar'} Hermano/a</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">
+    <div class="fr fr2">
+      <div class="fg" style="grid-column:1/-1;"><label class="lbl">Nombre completo</label><input class="inp" id="fh_nom" value="${h?.nombre||''}" placeholder="Nombres y apellidos"/></div>
+      <div class="fg"><label class="lbl">Tipo</label><select class="sel" id="fh_tip">${TIPOS.map(t=>`<option value="${t.v}"${h?.tipo===t.v?' selected':''}>${t.i} ${t.l}</option>`).join('')}</select></div>
+      <div class="fg"><label class="lbl">Documento</label><input class="inp" id="fh_doc" value="${h?.doc||''}" placeholder="CC / Pasaporte"/></div>
+      <div class="fg"><label class="lbl">Teléfono (WhatsApp)</label><input class="inp" id="fh_tel" value="${h?.tel||''}" type="tel" placeholder="300..."/></div>
+      <div class="fg"><label class="lbl">Correo</label><input class="inp" id="fh_cor" value="${h?.correo||''}" type="email" placeholder="correo@..."/></div>
+      <div class="fg" style="grid-column:1/-1;"><label class="lbl">Iglesia de origen</label>
+        <select class="sel" id="fh_igl" onchange="toggleNuevaIgl(this)">
+          ${igls.map(i=>`<option${h?.iglesia===i?' selected':''}>${i}</option>`).join('')}
+          <option value="__nueva">➕ Agregar nueva iglesia...</option>
+        </select>
+      </div>
+      <div class="fg" id="nueva_igl_wrap" style="display:none;grid-column:1/-1;"><label class="lbl">Nueva iglesia</label><input class="inp" id="fh_nueva_igl" placeholder="Nombre de la iglesia"/></div>
+    </div>
+  </div>
+  <div class="mftr"><button class="btn bg" onclick="closeModal()">Cancelar</button><button class="btn bs" onclick="guardarHerm(${hId||'null'})">💾 Guardar</button></div>`);
+};
+window.toggleNuevaIgl=function(sel){const w=ge('nueva_igl_wrap');if(w)w.style.display=sel.value==='__nueva'?'block':'none'};
+window.guardarHerm=function(hId){
+  const nom=(ge('fh_nom').value||'').trim();if(!nom){toast('Nombre obligatorio','error');return}
+  let igl=ge('fh_igl').value;
+  if(igl==='__nueva'){igl=(ge('fh_nueva_igl').value||'').trim();if(!igl){toast('Escribe el nombre de la iglesia','error');return}DB.setIgl([...DB.getIgl(),igl])}
+  const herm={id:hId||uid(),nombre:nom,iglesia:igl,tipo:ge('fh_tip').value||'hermano',doc:ge('fh_doc').value||'',tel:ge('fh_tel').value||'',correo:ge('fh_cor').value||''};
+  const lista=DB.getHerm();
+  DB.setHerm(hId?lista.map(h=>h.id===hId?herm:h):[...lista,herm]);
+  closeModal();toast(hId?'Datos actualizados':'Hermano/a registrado','success');renderHermanos();
+};
+window.gestionIglesias=function(){
+  const igls=DB.getIgl();
+  openModal(`<div class="mhdr"><h3>🏛️ Iglesias / Sucursales</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+  <div class="mbdy">
+    <div style="display:flex;gap:7px;margin-bottom:10px;">
+      <input class="inp" id="nueva_igl_inp" placeholder="Nueva iglesia o campo real"/>
+      <button class="btn bp" onclick="agregarIgl()">+</button>
+    </div>
+    <div style="max-height:280px;overflow-y:auto;">
+      ${igls.map((ig,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:8px;background:var(--azg);margin-bottom:5px;">
+        <span style="font-weight:600;font-size:12.5px;">🏛️ ${ig}</span>
+        <button class="btn bd bsm" onclick="elimIgl(${i})">✕</button>
+      </div>`).join('')}
+    </div>
+  </div>`);
+};
+window.agregarIgl=function(){const v=(ge('nueva_igl_inp').value||'').trim();if(!v)return;DB.setIgl([...DB.getIgl(),v]);closeAllModals();gestionIglesias();toast('Iglesia agregada','success')};
+window.elimIgl=async function(idx){const ok=await confirmar('¿Eliminar esta iglesia?');if(!ok)return;DB.setIgl(DB.getIgl().filter((_,i)=>i!==idx));closeAllModals();gestionIglesias()};
+
+/* ══════════════════════════════════════════
+   REPORTES
+══════════════════════════════════════════ */
+function renderReportes(){
+  const cfg=DB.getCfg()||{},ev=DB.getEv();
+  ren('#main',`<div class="fi">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctitle">📊 Reportes y Contabilidad</div>
+      <div style="font-size:12.5px;color:var(--gr);">📍 ${cfg.nombre||'IDUNI'} — ${cfg.ciudad||''}, ${cfg.dpto||''}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+      ${[
+        {icon:'📅',title:'Reporte del Día',desc:'Ventas de hoy',fn:'repDia()'},
+        {icon:'📅',title:'Reporte Evento',desc:ev?.label||'Sin evento',fn:'repEvento()'},
+        {icon:'⏳',title:'Deudores',desc:'Créditos pendientes',fn:'repDeudores()'},
+        {icon:'💰',title:'Reporte General',desc:'Contabilidad total',fn:'repGeneral()'},
+        {icon:'🏛️',title:'Por Iglesia',desc:'Desglose por iglesia',fn:'repIglesia()'},
+        {icon:'💾',title:'Exportar Datos',desc:'Respaldo completo',fn:'exportarDatos()'},
+      ].map(r=>`<div class="card" style="cursor:pointer;text-align:center;" onclick="${r.fn}">
+        <div style="font-size:34px;margin-bottom:6px;">${r.icon}</div>
+        <div style="font-weight:800;font-size:13px;">${r.title}</div>
+        <div style="font-size:11px;color:var(--gr);margin-top:3px;">${r.desc}</div>
+      </div>`).join('')}
+    </div>
+  </div>`);
+}
+function encRep(titulo){const cfg=DB.getCfg()||{};return`<h1>✡️ ${cfg.nombre||'IDUNI'}</h1><h2>${titulo}</h2><p style="color:#666;font-size:12px;">${cfg.tipo==='campo'?'Campo Real':'Iglesia'} — ${cfg.ciudad||''}, ${cfg.dpto||''}<br/>Generado: ${new Date().toLocaleString('es-CO')}</p><hr style="margin:10px 0;border-color:#c8dff5;"/>`}
+window.repDia=function(){
+  const hd=isoHoy(),txs=DB.getTxs().filter(t=>t.fecha?.startsWith(hd));
+  const tot=txs.reduce((s,t)=>s+t.total,0),pag=txs.filter(t=>t.pagado).reduce((s,t)=>s+t.total,0);
+  imprimir(`${encRep('Reporte del Día — '+fmtD(new Date()))}<table><thead><tr><th>Hora</th><th>Hermano/a</th><th>Iglesia</th><th>Tipo</th><th>Total</th><th>Estado</th></tr></thead><tbody>
+    ${txs.map(t=>`<tr><td>${new Date(t.fecha).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})}</td><td>${t.hermanoNombre}</td><td>${t.hermanoIglesia||'—'}</td><td>${t.tipo==='olla'?'Olla':t.tipo==='pan'?'Panadería':'Tienda'}</td><td class="tot">${fmt(t.total)}</td><td>${t.pagado?'✅ Pagado':'⏳ Pendiente'}</td></tr>`).join('')}
+  </tbody></table><p class="tot" style="margin-top:12px;">Total: ${fmt(tot)} | Cobrado: ${fmt(pag)} | Pendiente: ${fmt(tot-pag)}</p>`,'Reporte del Día');
+};
+window.repEvento=function(){
+  const ev=DB.getEv();if(!ev){toast('No hay evento activo','warning');return}
+  const txs=DB.getTxs().filter(t=>t.eventoId===ev.id),tot=txs.reduce((s,t)=>s+t.total,0);
+  imprimir(`${encRep('Reporte de Evento: '+ev.label)}<table><thead><tr><th>Fecha</th><th>Hermano/a</th><th>Iglesia</th><th>Tipo</th><th>Total</th><th>Estado</th></tr></thead><tbody>
+    ${txs.map(t=>`<tr><td>${fmtD(t.fecha)}${t.eventoDia?' D'+t.eventoDia:''}</td><td>${t.hermanoNombre}</td><td>${t.hermanoIglesia||'—'}</td><td>${t.tipo==='olla'?'Olla':t.tipo==='pan'?'Panadería':'Tienda'}</td><td class="tot">${fmt(t.total)}</td><td>${t.pagado?'✅':'⏳'}</td></tr>`).join('')}
+  </tbody></table><p class="tot" style="margin-top:12px;">Total: ${fmt(tot)}</p>`,'Reporte Evento');
+};
+window.repDeudores=function(){
+  const deu=DB.getHerm().map(h=>({...h,d:DB.getDeuda(h.id)})).filter(h=>h.d>0);
+  const tot=deu.reduce((s,h)=>s+h.d,0);
+  imprimir(`${encRep('Reporte de Deudores')}<table><thead><tr><th>Nombre</th><th>Tipo</th><th>Iglesia</th><th>Teléfono</th><th>Deuda</th></tr></thead><tbody>
+    ${deu.map(h=>`<tr><td>${h.nombre}</td><td>${h.tipo==='hermana'?'Hermana':h.tipo==='invitado'?'Invitado/a':h.tipo==='nino'?'Niño/a':'Hermano'}</td><td>${h.iglesia}</td><td>${h.tel||'—'}</td><td class="tot" style="color:#c0392b;">${fmt(h.d)}</td></tr>`).join('')}
+  </tbody></table><p class="tot" style="margin-top:12px;color:#c0392b;">Total por cobrar: ${fmt(tot)}</p>`,'Deudores');
+};
+window.repGeneral=function(){
+  const txs=DB.getTxs(),tot=txs.reduce((s,t)=>s+t.total,0),pag=txs.filter(t=>t.pagado).reduce((s,t)=>s+t.total,0);
+  const tienda=txs.filter(t=>t.tipo==='tienda').reduce((s,t)=>s+t.total,0),olla=txs.filter(t=>t.tipo==='olla').reduce((s,t)=>s+t.total,0),pan=txs.filter(t=>t.tipo==='pan').reduce((s,t)=>s+t.total,0);
+  imprimir(`${encRep('Reporte General')}<table><thead><tr><th>Servicio</th><th>Total</th></tr></thead><tbody>
+    <tr><td>🛒 Tienda</td><td class="tot">${fmt(tienda)}</td></tr><tr><td>🍲 Olla Común</td><td class="tot">${fmt(olla)}</td></tr>
+    <tr><td>🥖 Panadería</td><td class="tot">${fmt(pan)}</td></tr><tr><td><strong>TOTAL GENERAL</strong></td><td class="tot"><strong>${fmt(tot)}</strong></td></tr>
+    <tr><td>✅ Cobrado</td><td class="tot" style="color:#1e8449;">${fmt(pag)}</td></tr><tr><td>⏳ Pendiente</td><td class="tot" style="color:#c0392b;">${fmt(tot-pag)}</td></tr>
+  </tbody></table><p style="margin-top:12px;">Total de transacciones: <strong>${txs.length}</strong></p>`,'Reporte General');
+};
+window.repIglesia=function(){
+  const txs=DB.getTxs();
+  const igls=[...new Set(txs.map(t=>t.hermanoIglesia||'Sin iglesia'))];
+  const rows=igls.map(ig=>{const t=txs.filter(x=>x.hermanoIglesia===ig);return{ig,n:t.length,tot:t.reduce((s,x)=>s+x.total,0),pend:t.filter(x=>!x.pagado).reduce((s,x)=>s+x.total,0)}}).sort((a,b)=>b.tot-a.tot);
+  imprimir(`${encRep('Reporte por Iglesia')}<table><thead><tr><th>Iglesia</th><th>Transacciones</th><th>Total</th><th>Pendiente</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td>${r.ig}</td><td>${r.n}</td><td class="tot">${fmt(r.tot)}</td><td style="color:#c0392b;">${fmt(r.pend)}</td></tr>`).join('')}
+  </tbody></table>`,'Por Iglesia');
+};
+window.exportarDatos=function(){dlTexto(`IDUNI_respaldo_${isoHoy()}.json`,DB.exportar());toast('Datos exportados ✓','success')};
+
+/* ══════════════════════════════════════════
+   CONFIGURACIÓN
+══════════════════════════════════════════ */
+function renderConfig(){
+  const cfg=DB.getCfg()||{},ev=DB.getEv(),evdef=ev?EVDEF.find(e=>e.tipo===ev.tipo):null;
+  const esFiesta=ev&&ev.tipo!=='sabado'&&ev.tipo!=='nueva_luna';
+  ren('#main',`<div class="fi">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctitle">🏛️ Datos de la Iglesia</div>
+      <div style="background:var(--azg);border-radius:10px;padding:12px;margin-bottom:10px;">
+        <div style="font-weight:800;">${cfg.logoEmoji||'✡️'} ${cfg.nombre||'—'}</div>
+        <div style="color:var(--gr);font-size:12px;">${cfg.tipo==='campo'?'Campo Real':'Iglesia'} — ${cfg.ciudad||''}, ${cfg.dpto||''}</div>
+      </div>
+      <button class="btn bg bsm" onclick="renderSetup()">✏️ Cambiar datos e ícono</button>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctitle">✡️ Evento / Reunión Activa</div>
+      ${ev?`<div style="background:var(--azg);border-radius:10px;padding:13px;margin-bottom:12px;border-left:4px solid var(--azm);">
+        <div style="font-weight:800;font-size:14px;">${evdef?.icon} ${ev.label}</div>
+        ${ev.diaActual?`<div style="color:var(--gr);font-size:11.5px;margin-top:2px;">Día ${ev.diaActual} de 8</div>`:''}
+        <button class="btn bd bsm" style="margin-top:9px;" onclick="cerrarEvento()">🔴 Cerrar evento</button>
+      </div>`:`<div class="al aw" style="margin-bottom:12px;">Sin evento activo. Activa uno para comenzar.</div>`}
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        ${EVDEF.map(e=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:11px;border-radius:10px;border:2px solid var(--azp);background:#fff;">
+          <div style="display:flex;align-items:center;gap:9px;"><span style="font-size:22px;">${e.icon}</span>
+          <div><div style="font-weight:800;font-size:12.5px;">${e.label}</div><div style="font-size:11px;color:var(--gr);">${e.dias>1?'8 días — '+e.mes:e.mes||'Mensual'}</div></div></div>
+          <button class="btn bp bsm" onclick="activarEvento('${e.tipo}')">Activar</button>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">🔒 Seguridad de Datos</div>
+      <p style="font-size:12.5px;color:var(--gr);margin-bottom:12px;line-height:1.6;">Los datos se guardan en este dispositivo. Haz respaldos regulares.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn bp" onclick="exportarDatos()">💾 Exportar respaldo</button>
+        <button class="btn bg" onclick="ge('import_f').click()">📂 Importar respaldo</button>
+        <button class="btn bd bsm" onclick="borrarTodo()">⚠️ Borrar todo</button>
+      </div>
+      <input type="file" id="import_f" accept=".json" style="display:none;" onchange="importarDatos(this)"/>
+    </div>
+  </div>`);
+}
+window.activarEvento=function(tipo){
+  const ed=EVDEF.find(e=>e.tipo===tipo);if(!ed)return;
+  if(ed.dias>1){
+    openModal(`<div class="mhdr"><h3>${ed.icon} ${ed.label}</h3><button class="btn bg bsm" onclick="closeModal()">✕</button></div>
+    <div class="mbdy"><p style="font-size:13px;margin-bottom:12px;">¿En qué día empieza?</p>
+    <div class="dgrid">${[1,2,3,4,5,6,7,8].map(d=>`<div class="db" onclick="confirmarActivarEv('${tipo}',${d})"><span class="dn2">${d}</span><span class="dl2">Día ${d}</span></div>`).join('')}</div></div>`);
+  } else confirmarActivarEv(tipo,null);
+};
+window.confirmarActivarEv=function(tipo,dia){
+  const ed=EVDEF.find(e=>e.tipo===tipo);
+  DB.setEv({id:uid(),tipo,label:ed.label,icon:ed.icon,diaActual:dia,fechaInicio:new Date().toISOString()});
+  closeAllModals();toast('Evento activado: '+ed.label,'success');App.refreshHeader();renderConfig();
+};
+window.cerrarEvento=async function(){const ok=await confirmar('¿Cerrar el evento activo? Los datos quedan guardados.');if(!ok)return;DB.setEv(null);App.refreshHeader();toast('Evento cerrado','warning');renderConfig()};
+window.importarDatos=async function(input){
+  if(!input.files?.[0])return;
+  const ok=await confirmar('¿Importar este respaldo? Se reemplazarán los datos actuales.');if(!ok)return;
+  try{
+    const data=JSON.parse(await input.files[0].text());
+    if(data.cfg)DB.setCfg(data.cfg);if(data.prods)DB.setProds(data.prods);if(data.herm)DB.setHerm(data.herm);
+    if(data.igl)DB.setIgl(data.igl);if(data.txs)localStorage.setItem('iduni_txs',JSON.stringify(data.txs));
+    if(data.abonos)localStorage.setItem('iduni_abonos',JSON.stringify(data.abonos));
+    if(data.polla)DB.setPOlla(data.polla);if(data.ppan)DB.setPPan(data.ppan);
+    toast('Datos importados ✓','success');setTimeout(()=>App.init(),600);
+  }catch{toast('Archivo no válido','error')}
+};
+window.borrarTodo=async function(){
+  const ok=await confirmar('⚠️ Esto borrará TODOS los datos permanentemente. ¿Seguro?');if(!ok)return;
+  const ok2=await confirmar('¿Confirmas? Esta acción NO se puede deshacer. Haz un respaldo primero.');if(!ok2)return;
+  ['cfg','ev','prods','herm','igl','txs','abonos','polla','ppan'].forEach(k=>localStorage.removeItem('iduni_'+k));
+  toast('Datos borrados. Reiniciando...','warning');setTimeout(()=>location.reload(),1200);
+};
+
+/* ══════════════════════════════════════════
+   ROUTER PRINCIPAL
+══════════════════════════════════════════ */
+const App={
+  currentTab:'inicio',
+  init(){
+    if(!DB.getCfg()){renderSetup();return}
+    this.renderShell();this.setTab('inicio');this.regSW();
+  },
+  renderShell(){
+    const cfg=DB.getCfg()||{},ev=DB.getEv();
+    const evdef=ev?EVDEF.find(e=>e.tipo===ev.tipo):null;
+    const esFiesta=ev&&ev.tipo!=='sabado'&&ev.tipo!=='nueva_luna';
+    const TABS=[
+      {id:'inicio',icon:'🏠',l:'Inicio'},
+      {id:'venta',icon:'🛒',l:'Tienda'},
+      {id:'olla',icon:'🍲',l:'Olla'},
+      ...(esFiesta?[{id:'pan',icon:'🥖',l:'Panadería'}]:[]),
+      {id:'cuentas',icon:'📋',l:'Cuentas'},
+      {id:'historial',icon:'📜',l:'Historial'},
+      {id:'productos',icon:'📦',l:'Productos'},
+      {id:'hermanos',icon:'👥',l:'Hermanos'},
+      {id:'reportes',icon:'📊',l:'Reportes'},
+      {id:'config',icon:'⚙️',l:'Config'},
+    ];
+    const logoHtml=cfg.logoImg?`<img src="${cfg.logoImg}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>`:
+      `<div class="hlogo-txt">${cfg.logoEmoji||'✡️'}</div>`;
+    ge('app').innerHTML=`
+    <div id="hdr">
+      <div class="htop">
+        <div class="hlogo">${logoHtml}</div>
+        <div class="htitle"><div class="hn">${cfg.nombre||'IDUNI'}</div><div class="hs">${cfg.tipo==='campo'?'Campo Real':'Iglesia'} · ${cfg.ciudad||''}</div></div>
+        ${ev?`<div class="hev">${evdef?.icon} <span>${ev.label}</span>${ev.diaActual?` <span style="color:var(--doc);">D${ev.diaActual}</span>`:''}</div>`:''}
+      </div>
+      <div class="tbbar" id="tbbar">
+        ${TABS.map(t=>`<button class="tb${this.currentTab===t.id?' act':''}" id="tb_${t.id}" onclick="App.setTab('${t.id}')">${t.icon} ${t.l}</button>`).join('')}
+      </div>
+    </div>
+    <main id="main"></main>`;
+  },
+  setTab(tab){
+    this.currentTab=tab;
+    document.querySelectorAll('.tb').forEach(b=>b.classList.remove('act'));
+    const ab=ge('tb_'+tab);if(ab){ab.classList.add('act');ab.scrollIntoView({inline:'center',behavior:'smooth'})}
+    window.scrollTo(0,0);
+    switch(tab){
+      case 'inicio':    renderDashboard();break;
+      case 'venta':     renderVenta();break;
+      case 'olla':      renderOlla();break;
+      case 'pan':       renderPan();break;
+      case 'cuentas':   renderCuentas();break;
+      case 'historial': renderHistorial();break;
+      case 'productos': renderProductos();break;
+      case 'hermanos':  renderHermanos();break;
+      case 'reportes':  renderReportes();break;
+      case 'config':    renderConfig();break;
+      default:renderDashboard();
+    }
+  },
+  refreshHeader(){const cur=this.currentTab;this.renderShell();this.setTab(cur)},
+  regSW(){if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+};
+
+// Arrancar
+window.addEventListener('DOMContentLoaded',()=>App.init());
+window.addEventListener('popstate',()=>{if(_mstack.length)closeModal()});
+</script>
+</body>
+</html>
